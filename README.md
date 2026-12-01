@@ -2,9 +2,9 @@
 
 ClinicFlow is a walk-in clinic queue management system built for the **JJCET 48-Hour Build Challenge (Option A)** for one clinic with two doctors (`Doctor 1` and `Doctor 2`), a secure front-desk workflow, an isolated doctor queue, and a number-only public waiting-room display.
 
-> **Current Status: Phase 4 — Front-Desk Dashboard & Today's Patient History Complete**
+> **Current Status: Phases 1–6 Complete (Full Option A MVP Implemented)**
 >
-> Phase 1 (React/Vite/Tailwind foundation), Phase 2 (PostgreSQL schema, RLS, RPCs, and live DB/API integration tests), Phase 3 (Supabase Auth, trusted profile resolution, role guards, `/login`), and Phase 4 (Front-Desk Dashboard with atomic `register_visit`, idempotent retry, token confirmation/print ticket, today's patient history, IST timestamps, and 5-second live polling) are implemented. Doctor queue actions (`/doctor` Call Next / Done) and live `/display` polling are **not** implemented yet.
+> All six mandatory Option A workflows are implemented: React/Vite/Tailwind foundation (Phase 1), PostgreSQL schema/RLS/RPCs (Phase 2), Supabase Auth & role routing (Phase 3), Front-Desk Dashboard & Today's History (Phase 4), Doctor Queue Workspace (Phase 5), and Public Number-Only Waiting-Room Display with 2-second polling (Phase 6). Stretch features (EN/Tamil toggle, voice announcements, hourly analytics) are not implemented.
 
 ---
 
@@ -94,7 +94,8 @@ clinic-queue-system/
 
 ---
 
-## Known Limitations (Phase 4)
+## Known Limitations (Phases 5–6)
 
-- `/doctor` and `/display` currently render Phase 3/Phase 1 shells only; doctor queue transitions (`call_next` / `complete_visit`) and live 2-second `/display` polling will be implemented in Phases 5–6.
+- Overnight `waiting`/`serving` visits from prior `Asia/Kolkata` days remain in historical storage untouched and are excluded from today's active queue (MVP limitation).
+- Optional stretch items (EN/Tamil toggle, voice announcement, hourly analytics) are not implemented.
 - Synthetic test data only; not intended for clinical production use.

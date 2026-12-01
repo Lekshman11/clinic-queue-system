@@ -6,8 +6,8 @@ import {
   RequireRole,
 } from '../features/auth/RouteGuards';
 import { DeskDashboardPage } from '../features/desk/DeskDashboardPage';
-import { DisplayPlaceholderPage } from '../features/display/DisplayPlaceholderPage';
-import { DoctorDashboardShell } from '../features/doctor/DoctorDashboardShell';
+import { DisplayPage } from '../features/display/DisplayPage';
+import { DoctorDashboardPage } from '../features/doctor/DoctorDashboardPage';
 import { LandingPage } from '../features/landing/LandingPage';
 import { NotFoundPage } from '../features/not-found/NotFoundPage';
 import { AppLayout } from './AppLayout';
@@ -18,9 +18,9 @@ export function AppRouter() {
     <AuthProvider>
       <BrowserRouter>
         <Routes>
+          <Route path="/display" element={<DisplayPage />} />
           <Route element={<AppLayout />}>
             <Route path="/" element={<LandingPage />} />
-            <Route path="/display" element={<DisplayPlaceholderPage />} />
             <Route
               path="/login"
               element={
@@ -49,7 +49,7 @@ export function AppRouter() {
               </RequireRole>
             }
           >
-            <Route path="/doctor" element={<DoctorDashboardShell />} />
+            <Route path="/doctor" element={<DoctorDashboardPage />} />
           </Route>
         </Routes>
       </BrowserRouter>

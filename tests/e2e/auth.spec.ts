@@ -38,7 +38,7 @@ test.describe('Phase 3 Authentication & Role-Based Routing', () => {
 
     await page.goto('/display');
     await expect(
-      page.getByRole('heading', { name: 'Waiting-Room Display' }),
+      page.getByRole('heading', { name: 'ClinicFlow Waiting Room' }),
     ).toBeVisible();
 
     // Mobile viewport check

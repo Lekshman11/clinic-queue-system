@@ -91,3 +91,19 @@ This file records actual tools, prompts, decisions, and actions taken during dev
 - **Front-Desk Workspace:** Implemented `src/lib/time.ts` (IST date/time & padded token formatting), `deskTypes.ts`, `deskValidation.ts` (name/age-0/mobile/doctor validation, stats, filtering), `deskApi.ts` (paginated `public.visits` reads, `public.doctors` read, `register_visit` RPC with error classification), `useDeskDashboard.ts` (5-second polling, overlap guard, focus/visibility refresh, stale warning, de-auth cleanup), `DashboardStats.tsx`, `PatientRegistrationForm.tsx` (UUID `request_id`, uncertain-outcome retry preserving same `request_id` & payload), `QueueTokenConfirmation.tsx` (with print-only CSS ticket), `PatientTimeline.tsx`, `TodayPatientsTable.tsx` (desktop table + mobile cards, search/doctor/status filters), and `DeskDashboardPage.tsx`.
 - **Vitest (`npm.cmd test`):** **15/15 passed** across 3 test files (`RouteGuards.test.tsx` 9, `deskValidation.test.ts` 5, `PatientRegistrationForm.test.tsx` 1).
 - **Playwright (`npm.cmd run test:e2e`):** **10/10 passed** across `auth.spec.ts` (8) and `desk.spec.ts` (2), creating **1** synthetic patient visit (`Synthetic Desk E2E ...`) via `register_visit` and verifying token confirmation, today's history, filters, mobile layout (`390x844`), and doctor access denial to `/desk`.
+
+---
+
+## Phase 4 Checkpoint, Phase 5 Doctor Dashboard & Phase 6 Public Display (01 Dec 2026, ~22:41 IST)
+
+### Phase 4 Checkpoint
+- Created `docs/DESK.md`, committed Phase 4 (`eb4f0c7`: `feat(desk): implement patient registration and daily patient history`), pushed to `origin/main`, and verified Vercel deployment (`/` and `/desk` -> `HTTP 200`).
+
+### Phase 5 — Doctor Dashboard
+- Implemented `doctorTypes.ts`, `doctorLogic.ts`, `doctorApi.ts`, `useDoctorDashboard.ts` (4-second polling, focus/visibility refresh, overlap & stale guards, uncertain-outcome reconciliation), `DoctorStats.tsx`, `CurrentPatientCard.tsx`, `UpcomingPatientsQueue.tsx`, `DoctorPatientHistory.tsx`, `DoctorDashboardPage.tsx`, and `docs/DOCTOR.md`.
+- Validated with Vitest (`doctorLogic.test.ts`: 4/4 passed) and Playwright (`tests/e2e/doctor.spec.ts`: 2/2 passed; created 3 synthetic visits via desk for Doctor 1 & Doctor 2 isolation and FIFO `Call Next` / `Done` verification).
+
+### Phase 6 — Public Waiting-Room Display
+- Implemented dedicated anonymous client `src/lib/publicClient.ts` (`persistSession: false`, `autoRefreshToken: false`), `displayTypes.ts`, `displayApi.ts` (`get_public_queue` RPC + strict field sanitization), `usePublicQueue.ts` (non-overlapping 2-second polling, stale/reconnecting recovery), `DisplayPage.tsx` (dark slate/teal TV & mobile UI, Fullscreen toggle), and `docs/DISPLAY.md`.
+- Validated with Vitest (`DisplayPage.test.tsx`: 3/3 passed; total **22/22** Vitest tests passed) and Playwright (`tests/e2e/display.spec.ts`: 1/1 passed, creating 1 synthetic visit; observed automatic display update latencies: `2234 ms` on `Call Next`, `2205 ms` on `Done`; verified zero private table requests and zero PII in DOM; captured 6 screenshots in `docs/evidence/`).
+- Updated `tests/e2e/auth.spec.ts` heading assertion to `'ClinicFlow Waiting Room'` and re-ran non-mutating auth regression suite.
