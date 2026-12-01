@@ -64,3 +64,17 @@ This file records actual tools, prompts, decisions, and actions taken during dev
 - **Environment Check:** Verified `.env.local` and `.env.test.local` are ignored by `.gitignore` and all 12 required variables are present (no values printed).
 - **Live Integration Run:** Executed `node --env-file=.env.local --env-file=.env.test.local tests/db-api-integration.mjs` using the publishable key and 5 synthetic user sessions (`desk1`, `desk2`, `doctor1`, `doctor2`, `unprofiled`). Exited `0` with `ALL DB & API INTEGRATION CHECKS PASSED` (22 `visits` rows created across both doctors, tokens `1..22`).
 - **Results Logged:** Created `docs/DB_TEST_RESULTS.md` and updated `docs/DATABASE.md` distinguishing live-executed tests from controlled-SQL-fixture tests (`NOT TESTED`).
+
+---
+
+## Phase 2 Checkpoint & Phase 3 Authentication (01 Dec 2026, ~22:08 IST)
+
+### Phase 2 Checkpoint
+- Recorded postflight verification `tp.oid` fix in `supabase/verification/01_verify_database.sql` and confirmed manual Supabase verification + 5 synthetic account mappings (`desk1@example.com`, `desk2@example.com`, `doctor1@example.com`, `doctor2@example.com`, `unprofiled@example.com`).
+- Committed Phase 2 (`2d52909`: `feat(db): implement secure clinic queue database and integration tests`) and pushed to `origin/main`.
+
+### Phase 3 Implementation & Test Results
+- **Authentication & Guards:** Implemented `AuthProvider`, `useAuth`, `RequireRole`, `PublicOnlyLoginRoute`, `AuthStateViews`, `StaffLayout`, `LoginPage`, `DeskDashboardShell`, and `DoctorDashboardShell`. Deferred profile resolution outside `onAuthStateChange` with a monotonic `requestSeqRef` to prevent lock re-entrancy and stale responses.
+- **Vitest Component Tests (`src/features/auth/__tests__/RouteGuards.test.tsx`):** **9/9 passed** (loading state, unauthenticated redirect, Access Denied for unprofiled/inactive doctor, error retry, cross-role redirects, already-authenticated `/login` redirect, show/hide password toggle, generic error display).
+- **Playwright E2E Tests (`tests/e2e/auth.spec.ts`):** **8/8 passed** in headless Chromium against `http://localhost:5173` and live Supabase Auth (`desk1`, `desk2`, `doctor1`, `doctor2`, `unprofiled`, invalid password, unauthenticated `/desk` & `/doctor` redirects, refresh persistence, cross-role redirects, sign-out, `/display` without auth, desktop & 390px mobile overflow check, zero console/page errors).
+- **Documentation:** Created `docs/AUTH.md` and updated `README.md`.

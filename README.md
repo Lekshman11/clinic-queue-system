@@ -2,9 +2,9 @@
 
 ClinicFlow is a walk-in clinic queue management system built for the **JJCET 48-Hour Build Challenge (Option A)** for one clinic with two doctors (`Doctor 1` and `Doctor 2`), a secure front-desk workflow, an isolated doctor queue, and a number-only public waiting-room display.
 
-> **Current Status: Phase 1 — Project Foundation Complete**
+> **Current Status: Phase 3 — Staff Authentication & Role-Based Routing Complete**
 >
-> Only the application shell, routing, design foundation, Supabase client module, and project documentation are implemented so far. Database tables, RLS policies, Supabase Auth flows, patient registration, queue generation, and doctor actions are **not** implemented yet.
+> Phase 1 (React/Vite/Tailwind foundation), Phase 2 (PostgreSQL schema, RLS, RPCs, and live DB/API integration tests), and Phase 3 (Supabase Auth, trusted profile resolution, role guards, `/login`, and protected `/desk` & `/doctor` shells) are implemented. Patient registration (`/desk` form + today list), doctor queue actions (`/doctor` Call Next / Done), and live `/display` polling are **not** implemented yet.
 
 ---
 
@@ -75,6 +75,7 @@ clinic-queue-system/
    ```bash
    npm.cmd run lint
    npm.cmd run typecheck
+   npm.cmd test
    npm.cmd run build
    ```
 
@@ -82,13 +83,18 @@ clinic-queue-system/
 
 ## Deployment & Test Account Handoff
 
-- **Live URL:** Pending first Vercel deployment after Phase 1 review.
-- **Test Accounts:** Not yet provisioned in this phase. In Phase 2, four synthetic staff accounts (two front-desk accounts and two doctor accounts) will be created in Supabase Auth. Actual test passwords will **never** be committed to this repository and will be shared separately through the approved TPO handoff channel.
+- **Live URL (Phase 1 baseline):** https://clinicflow-lejju.vercel.app/
+- **Synthetic Test Accounts (Provisioned in Supabase Auth; passwords never committed):**
+  - `desk1@example.com` (`desk`)
+  - `desk2@example.com` (`desk`)
+  - `doctor1@example.com` (`doctor`, `Doctor 1`)
+  - `doctor2@example.com` (`doctor`, `Doctor 2`)
+  - `unprofiled@example.com` (no profile — Access Denied test)
+  Actual test passwords are kept in `.env.test.local` (gitignored) and shared separately through the approved TPO handoff channel.
 
 ---
 
-## Known Limitations (Phase 1)
+## Known Limitations (Phase 3)
 
-- Placeholder routes (`/login`, `/desk`, `/doctor`, `/display`) render static UI shells only.
-- No PostgreSQL schema, RLS policies, RPCs, or authentication checks exist yet.
+- `/desk`, `/doctor`, and `/display` currently render Phase 3 shells only; patient registration, doctor queue transitions, and live 2-second `/display` polling will be implemented in Phases 4–6.
 - Synthetic test data only; not intended for clinical production use.
