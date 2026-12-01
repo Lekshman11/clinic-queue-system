@@ -36,3 +36,31 @@ This file records actual tools, prompts, decisions, and actions taken during dev
 3. **Git exclusion & secret scan:** `git check-ignore -v` confirmed `.env`, `.env.local`, `.env.development.local`, and `.env.production` are ignored, while `.env.example` is trackable. Source scan across `src/`, `index.html`, `vercel.json`, `README.md`, `AGENTS.md`, and `docs/AI_LOG.md` found zero hardcoded credentials.
 4. **Lint, typecheck, build, dependencies:** `npm.cmd run lint`, `npm.cmd run typecheck`, `npm.cmd run build` (77 modules transformed; `dist/index.html` 0.48 kB, CSS 19.87 kB, JS 489.90 kB), and `npm.cmd ls --depth=0` all passed with exit code 0.
 5. **Local dev server & browser inspection:** `http://localhost:5173/` was already running (PID 7088) and returned `HTTP 200` on `/`, `/login`, `/desk`, `/doctor`, `/display`, and `/unknown-route` via `curl.exe`. Interactive Chrome DevTools browser inspection (console errors, visual desktop/mobile responsiveness, keyboard navigation, and client-side refresh rendering) could not be run because Chrome remote debugging (`DevToolsActivePort`) was unavailable.
+
+---
+
+## Phase 2 — Database Architecture & Security (01 Dec 2026, ~20:39 IST)
+
+### Decisions & Actions Recorded
+- **Migrations Created:**
+  - `supabase/migrations/202612010001_initial_schema.sql`: `private` schema, `public.doctors`, `public.profiles`, `private.daily_counters`, `public.visits`, lifecycle/domain/uniqueness constraints, partial unique index for one serving patient per doctor/day, and immediate RLS + `REVOKE ALL` in the same transaction.
+  - `supabase/migrations/202612010002_rls_and_privileges.sql`: minimal `SELECT` grants for `authenticated`, self-only `profiles` policy, and non-recursive `doctors` / `visits` policies scoped to today's `Asia/Kolkata` date.
+  - `supabase/migrations/202612010003_queue_functions_and_public_snapshot.sql`: hardened `SECURITY DEFINER` implementations in `private.*` (`SET search_path = ''`, `clock_timestamp()` after locks, normalized input validation, idempotent `request_id` handling, deterministic FIFO `call_next`, exact-ID `complete_visit`, safe `get_public_queue`), exposed via thin `public.*` `SECURITY INVOKER` wrappers with explicit `REVOKE ALL` and minimal `GRANT EXECUTE`.
+- **Preflight, Seed, Tests & Docs:** Created `supabase/preflight/01_inspect_existing_db.sql`, idempotent `supabase/seed/01_doctors.sql`, executable API/RLS/concurrency test script `tests/db-api-integration.mjs`, and `docs/DATABASE.md`.
+- **Execution Status:** Migrations have not been executed against the live Supabase project yet; integration tests are prepared and pending migration + synthetic account provisioning.
+
+### Phase 2 Audit Corrections (01 Dec 2026, ~20:52 IST)
+- **Schema (`0001`):** Removed redundant `ix_visits_service_date_token` index (already covered by `UNIQUE (service_date, token_no)`); updated `btrim(..., E' \t\r\n\f\v')` to reject tabs/newlines/CRs.
+- **RLS (`0002`):** Added `doctors.active = true` check for doctor visit reads and switched `visits` read date filter to statement-level `(SELECT (now() AT TIME ZONE 'Asia/Kolkata')::date)`.
+- **RPCs (`0003`):** Added `FOR SHARE` lock on `public.doctors` during `register_visit` active-doctor check, `FOR UPDATE` lock on `public.profiles` in `call_next`/`complete_visit`, whitespace-only (`\t\n\r\f\v`) normalization, and documented the midnight lock-wait cutoff policy.
+- **Preflight, Postflight & Tests:** Extended `supabase/preflight/01_inspect_existing_db.sql`, created `supabase/verification/01_verify_database.sql`, expanded `tests/db-api-integration.mjs` (16 scenarios with role/error-code assertions and starting-queue precondition check), and documented controlled SQL fixtures + safe synthetic cleanup in `docs/DATABASE.md`.
+
+### Postflight Verification SQL Fix (01 Dec 2026, ~21:39 IST)
+- **Live Migration Status:** Migrations `0001`, `0002`, `0003`, and `seed/01_doctors.sql` were executed in Supabase.
+- **Verification Error Observed:** Running `supabase/verification/01_verify_database.sql` failed in Section 6 with `ERROR 42601: invalid type name "p_visit_id uuid"` because `pg_get_function_identity_arguments(p.oid)` includes parameter names and cannot be passed as a text signature to `has_function_privilege()`.
+- **Fix Applied:** Section 6 of `supabase/verification/01_verify_database.sql` now passes `tp.oid` to both `has_function_privilege()` calls while retaining `tp.sig` for display. Re-execution of the corrected verification script in Supabase is pending user confirmation.
+
+### Phase 2 Live Database Integration Testing (01 Dec 2026, ~21:56 IST)
+- **Environment Check:** Verified `.env.local` and `.env.test.local` are ignored by `.gitignore` and all 12 required variables are present (no values printed).
+- **Live Integration Run:** Executed `node --env-file=.env.local --env-file=.env.test.local tests/db-api-integration.mjs` using the publishable key and 5 synthetic user sessions (`desk1`, `desk2`, `doctor1`, `doctor2`, `unprofiled`). Exited `0` with `ALL DB & API INTEGRATION CHECKS PASSED` (22 `visits` rows created across both doctors, tokens `1..22`).
+- **Results Logged:** Created `docs/DB_TEST_RESULTS.md` and updated `docs/DATABASE.md` distinguishing live-executed tests from controlled-SQL-fixture tests (`NOT TESTED`).
