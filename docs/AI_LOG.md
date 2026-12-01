@@ -78,3 +78,16 @@ This file records actual tools, prompts, decisions, and actions taken during dev
 - **Vitest Component Tests (`src/features/auth/__tests__/RouteGuards.test.tsx`):** **9/9 passed** (loading state, unauthenticated redirect, Access Denied for unprofiled/inactive doctor, error retry, cross-role redirects, already-authenticated `/login` redirect, show/hide password toggle, generic error display).
 - **Playwright E2E Tests (`tests/e2e/auth.spec.ts`):** **8/8 passed** in headless Chromium against `http://localhost:5173` and live Supabase Auth (`desk1`, `desk2`, `doctor1`, `doctor2`, `unprofiled`, invalid password, unauthenticated `/desk` & `/doctor` redirects, refresh persistence, cross-role redirects, sign-out, `/display` without auth, desktop & 390px mobile overflow check, zero console/page errors).
 - **Documentation:** Created `docs/AUTH.md` and updated `README.md`.
+
+---
+
+## Phase 3 Checkpoint & Phase 4 Front-Desk Dashboard (01 Dec 2026, ~22:24 IST)
+
+### Phase 3 Checkpoint
+- Committed Phase 3 (`4a81872`: `feat(auth): implement staff authentication and protected role routes`) and pushed to `origin/main`.
+- Verified Vercel deployment (`https://clinicflow-lejju.vercel.app/` and `/login` both returned `HTTP 200`).
+
+### Phase 4 Implementation & Test Results
+- **Front-Desk Workspace:** Implemented `src/lib/time.ts` (IST date/time & padded token formatting), `deskTypes.ts`, `deskValidation.ts` (name/age-0/mobile/doctor validation, stats, filtering), `deskApi.ts` (paginated `public.visits` reads, `public.doctors` read, `register_visit` RPC with error classification), `useDeskDashboard.ts` (5-second polling, overlap guard, focus/visibility refresh, stale warning, de-auth cleanup), `DashboardStats.tsx`, `PatientRegistrationForm.tsx` (UUID `request_id`, uncertain-outcome retry preserving same `request_id` & payload), `QueueTokenConfirmation.tsx` (with print-only CSS ticket), `PatientTimeline.tsx`, `TodayPatientsTable.tsx` (desktop table + mobile cards, search/doctor/status filters), and `DeskDashboardPage.tsx`.
+- **Vitest (`npm.cmd test`):** **15/15 passed** across 3 test files (`RouteGuards.test.tsx` 9, `deskValidation.test.ts` 5, `PatientRegistrationForm.test.tsx` 1).
+- **Playwright (`npm.cmd run test:e2e`):** **10/10 passed** across `auth.spec.ts` (8) and `desk.spec.ts` (2), creating **1** synthetic patient visit (`Synthetic Desk E2E ...`) via `register_visit` and verifying token confirmation, today's history, filters, mobile layout (`390x844`), and doctor access denial to `/desk`.

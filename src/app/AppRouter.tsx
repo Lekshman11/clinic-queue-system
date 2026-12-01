@@ -5,7 +5,7 @@ import {
   PublicOnlyLoginRoute,
   RequireRole,
 } from '../features/auth/RouteGuards';
-import { DeskDashboardShell } from '../features/desk/DeskDashboardShell';
+import { DeskDashboardPage } from '../features/desk/DeskDashboardPage';
 import { DisplayPlaceholderPage } from '../features/display/DisplayPlaceholderPage';
 import { DoctorDashboardShell } from '../features/doctor/DoctorDashboardShell';
 import { LandingPage } from '../features/landing/LandingPage';
@@ -39,7 +39,7 @@ export function AppRouter() {
               </RequireRole>
             }
           >
-            <Route path="/desk" element={<DeskDashboardShell />} />
+            <Route path="/desk" element={<DeskDashboardPage />} />
           </Route>
 
           <Route

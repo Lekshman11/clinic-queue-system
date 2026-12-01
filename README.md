@@ -2,9 +2,9 @@
 
 ClinicFlow is a walk-in clinic queue management system built for the **JJCET 48-Hour Build Challenge (Option A)** for one clinic with two doctors (`Doctor 1` and `Doctor 2`), a secure front-desk workflow, an isolated doctor queue, and a number-only public waiting-room display.
 
-> **Current Status: Phase 3 — Staff Authentication & Role-Based Routing Complete**
+> **Current Status: Phase 4 — Front-Desk Dashboard & Today's Patient History Complete**
 >
-> Phase 1 (React/Vite/Tailwind foundation), Phase 2 (PostgreSQL schema, RLS, RPCs, and live DB/API integration tests), and Phase 3 (Supabase Auth, trusted profile resolution, role guards, `/login`, and protected `/desk` & `/doctor` shells) are implemented. Patient registration (`/desk` form + today list), doctor queue actions (`/doctor` Call Next / Done), and live `/display` polling are **not** implemented yet.
+> Phase 1 (React/Vite/Tailwind foundation), Phase 2 (PostgreSQL schema, RLS, RPCs, and live DB/API integration tests), Phase 3 (Supabase Auth, trusted profile resolution, role guards, `/login`), and Phase 4 (Front-Desk Dashboard with atomic `register_visit`, idempotent retry, token confirmation/print ticket, today's patient history, IST timestamps, and 5-second live polling) are implemented. Doctor queue actions (`/doctor` Call Next / Done) and live `/display` polling are **not** implemented yet.
 
 ---
 
@@ -94,7 +94,7 @@ clinic-queue-system/
 
 ---
 
-## Known Limitations (Phase 3)
+## Known Limitations (Phase 4)
 
-- `/desk`, `/doctor`, and `/display` currently render Phase 3 shells only; patient registration, doctor queue transitions, and live 2-second `/display` polling will be implemented in Phases 4–6.
+- `/doctor` and `/display` currently render Phase 3/Phase 1 shells only; doctor queue transitions (`call_next` / `complete_visit`) and live 2-second `/display` polling will be implemented in Phases 5–6.
 - Synthetic test data only; not intended for clinical production use.

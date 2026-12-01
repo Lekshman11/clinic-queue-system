@@ -1,6 +1,6 @@
 export type UserRole = 'desk' | 'doctor';
 
-export type VisitStatus = 'waiting' | 'serving' | 'done';
+export type VisitStatus = 'waiting' | 'serving' | 'completed';
 
 export interface SupabaseConfigStatus {
   configured: boolean;

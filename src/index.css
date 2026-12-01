@@ -27,3 +27,28 @@
     outline-offset: 2px;
   }
 }
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  .print-ticket-only,
+  .print-ticket-only * {
+    visibility: visible;
+  }
+
+  .print-ticket-only {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    border: 1px solid #cbd5e1;
+    padding: 1.5rem;
+    background: #ffffff;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}
