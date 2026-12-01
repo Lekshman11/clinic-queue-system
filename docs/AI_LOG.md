@@ -107,3 +107,12 @@ This file records actual tools, prompts, decisions, and actions taken during dev
 - Implemented dedicated anonymous client `src/lib/publicClient.ts` (`persistSession: false`, `autoRefreshToken: false`), `displayTypes.ts`, `displayApi.ts` (`get_public_queue` RPC + strict field sanitization), `usePublicQueue.ts` (non-overlapping 2-second polling, stale/reconnecting recovery), `DisplayPage.tsx` (dark slate/teal TV & mobile UI, Fullscreen toggle), and `docs/DISPLAY.md`.
 - Validated with Vitest (`DisplayPage.test.tsx`: 3/3 passed; total **22/22** Vitest tests passed) and Playwright (`tests/e2e/display.spec.ts`: 1/1 passed, creating 1 synthetic visit; observed automatic display update latencies: `2234 ms` on `Call Next`, `2205 ms` on `Done`; verified zero private table requests and zero PII in DOM; captured 6 screenshots in `docs/evidence/`).
 - Updated `tests/e2e/auth.spec.ts` heading assertion to `'ClinicFlow Waiting Room'` and re-ran non-mutating auth regression suite.
+
+---
+
+## Core Product Checkpoint, Production Smoke Testing, UI Refinements & Bilingual Display (01 Dec 2026, ~22:55 IST)
+
+- **Core Product Checkpoint:** Committed Phases 5–6 (`1ad21dc`: `feat(queue): implement doctor workspace and live public waiting-room display`), pushed to `origin/main`, and verified Vercel routes (`/`, `/login`, `/desk`, `/doctor`, `/display` -> `HTTP 200`).
+- **Production Smoke Verification (`https://clinicflow-lejju.vercel.app/`):** Executed `tests/e2e/production.spec.ts` (**2/2 passed** in 22.6s) across separate `anon`, `desk1`, and `doctor1` contexts; created **1** synthetic visit (`Synthetic Prod E2E ...`), verified session restoration on refresh, role isolation, zero console errors, mobile layout, and observed public display update latencies of `1377 ms` (`Call Next`) and `2203 ms` (`Done`). Logged in `docs/PRODUCTION_TEST_RESULTS.md`.
+- **UI Refinements & Bilingual Display (`English | தமிழ்`):** Refined Landing, Login, Front-Desk table spacing/placeholders, Doctor terminology/primary button emphasis, and added lightweight typed English/Tamil translations (`displayTranslations.ts`), Tamil font stack, `lang` attribute switching, `localStorage` persistence, and `prefers-reduced-motion` token-change highlight on `/display`.
+- **Validation & Screenshots:** **22/22** Vitest tests passed, `auth.spec.ts` (**8/8**), `bilingual-and-screenshots.spec.ts` (**2/2**), and captured 8 updated screenshots in `docs/evidence/` (creating 1 synthetic visit `Synthetic UI Verify ...` during the `04_token_confirmation.png` capture).

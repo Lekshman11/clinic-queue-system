@@ -1,7 +1,11 @@
-import { act, render, screen, waitFor } from '@testing-library/react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import * as displayApi from '../displayApi';
 import { DisplayPage } from '../DisplayPage';
+import {
+  DISPLAY_LANG_STORAGE_KEY,
+  translateDoctorLabel,
+} from '../displayTranslations';
 import { usePublicQueue } from '../usePublicQueue';
 
 function HookHarness({ intervalMs }: { intervalMs: number }) {
@@ -14,13 +18,18 @@ function HookHarness({ intervalMs }: { intervalMs: number }) {
   );
 }
 
-describe('DisplayPage & usePublicQueue', () => {
+describe('DisplayPage, translations & usePublicQueue', () => {
+  beforeEach(() => {
+    window.localStorage.clear();
+  });
+
   afterEach(() => {
     vi.restoreAllMocks();
     vi.useRealTimers();
+    document.documentElement.lang = 'en';
   });
 
-  it('renders empty queue states cleanly when current_token is null and next_tokens is empty', async () => {
+  it('renders empty queue states cleanly in English and Tamil', async () => {
     vi.spyOn(displayApi, 'fetchPublicQueue').mockResolvedValue([
       { doctor_label: 'Doctor 1', current_token: null, next_tokens: [] },
       { doctor_label: 'Doctor 2', current_token: null, next_tokens: [] },
@@ -30,7 +39,7 @@ describe('DisplayPage & usePublicQueue', () => {
 
     await waitFor(() => {
       expect(screen.getByTestId('display-status-badge')).toHaveTextContent(
-        'LIVE',
+        'Live',
       );
     });
 
@@ -38,9 +47,27 @@ describe('DisplayPage & usePublicQueue', () => {
       screen.getAllByText('No patient currently serving'),
     ).toHaveLength(2);
     expect(screen.getAllByText('No patients waiting')).toHaveLength(2);
+
+    // Switch to Tamil
+    fireEvent.click(screen.getByRole('button', { name: 'தமிழ்' }));
+    expect(document.documentElement.lang).toBe('ta');
+    expect(window.localStorage.getItem(DISPLAY_LANG_STORAGE_KEY)).toBe('ta');
+
+    expect(screen.getByTestId('display-status-badge')).toHaveTextContent(
+      'நேரலை',
+    );
+    expect(
+      screen.getByRole('heading', { name: 'மருத்துவர் 1' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getAllByText('தற்போது நோயாளி யாரும் அழைக்கப்படவில்லை'),
+    ).toHaveLength(2);
+    expect(
+      screen.getAllByText('காத்திருப்பில் நோயாளிகள் இல்லை'),
+    ).toHaveLength(2);
   });
 
-  it('renders current token and up to three next waiting tokens', async () => {
+  it('keeps numeric tokens unchanged across English and Tamil switches', async () => {
     vi.spyOn(displayApi, 'fetchPublicQueue').mockResolvedValue([
       {
         doctor_label: 'Doctor 1',
@@ -62,13 +89,20 @@ describe('DisplayPage & usePublicQueue', () => {
       );
     });
 
+    fireEvent.click(screen.getByRole('button', { name: 'தமிழ்' }));
+    expect(screen.getByTestId('current-token-Doctor 1')).toHaveTextContent(
+      '007',
+    );
     const nextD1 = screen.getByTestId('next-tokens-Doctor 1');
     expect(nextD1).toHaveTextContent('008');
     expect(nextD1).toHaveTextContent('009');
     expect(nextD1).toHaveTextContent('010');
+
+    expect(translateDoctorLabel('Doctor 1', 'ta')).toBe('மருத்துவர் 1');
+    expect(translateDoctorLabel('Doctor 2', 'ta')).toBe('மருத்துவர் 2');
   });
 
-  it('transitions to reconnecting on poll failure while retaining snapshot and recovers to live', async () => {
+  it('translates connection states (reconnecting/offline) and recovers to live', async () => {
     vi.useFakeTimers();
     const spy = vi
       .spyOn(displayApi, 'fetchPublicQueue')
@@ -88,7 +122,6 @@ describe('DisplayPage & usePublicQueue', () => {
     expect(screen.getByTestId('status')).toHaveTextContent('live');
     expect(screen.getByTestId('count')).toHaveTextContent('1');
 
-    // Second poll fails -> reconnecting, retains count=1
     await act(async () => {
       vi.advanceTimersByTime(1000);
       await Promise.resolve();
@@ -96,7 +129,6 @@ describe('DisplayPage & usePublicQueue', () => {
     expect(screen.getByTestId('status')).toHaveTextContent('reconnecting');
     expect(screen.getByTestId('count')).toHaveTextContent('1');
 
-    // Third poll recovers -> live
     await act(async () => {
       vi.advanceTimersByTime(1000);
       await Promise.resolve();
@@ -105,4 +137,3 @@ describe('DisplayPage & usePublicQueue', () => {
     expect(spy).toHaveBeenCalledTimes(3);
   });
 });
-

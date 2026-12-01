@@ -96,7 +96,7 @@ export function CurrentPatientCard({
           </p>
           <p className="mt-1 text-xs text-slate-500">
             {waitingCount > 0
-              ? `${waitingCount} patient${waitingCount === 1 ? '' : 's'} waiting in FIFO order.`
+              ? `${waitingCount} patient${waitingCount === 1 ? '' : 's'} waiting in queue order.`
               : 'Your waiting queue is currently empty.'}
           </p>
         </div>
@@ -104,7 +104,7 @@ export function CurrentPatientCard({
 
       <div className="flex flex-col gap-3 border-t border-slate-100 pt-4 sm:flex-row">
         <Button
-          variant="primary"
+          variant={currentServing ? 'secondary' : 'primary'}
           onClick={onCallNext}
           disabled={!canCallNext}
           className="flex-1 py-3 text-base"
@@ -112,7 +112,7 @@ export function CurrentPatientCard({
           {actionPending && !currentServing ? 'Calling...' : 'Call Next'}
         </Button>
         <Button
-          variant="secondary"
+          variant={currentServing ? 'primary' : 'secondary'}
           onClick={() => {
             if (currentServing) onComplete(currentServing.id);
           }}

@@ -17,10 +17,10 @@ export function UpcomingPatientsQueue({
       <div className="flex items-center justify-between gap-2">
         <div>
           <h2 className="text-lg font-semibold text-slate-900">
-            Waiting Queue (FIFO)
+            Waiting Queue
           </h2>
           <p className="text-xs text-slate-500">
-            Ordered by token number ascending.
+            Patients are called in queue order.
           </p>
         </div>
         <Badge tone="amber">{waitingQueue.length} waiting</Badge>
@@ -67,7 +67,7 @@ export function UpcomingPatientsQueue({
 
               <div className="text-right text-xs text-slate-500">
                 {index === 0 ? (
-                  <Badge tone="teal">Next in FIFO</Badge>
+                  <Badge tone="teal">Next in Queue</Badge>
                 ) : null}
                 <span className="mt-1 block tabular-nums">
                   Reg {formatIstTime(visit.registered_at)}

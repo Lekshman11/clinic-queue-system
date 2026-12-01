@@ -60,7 +60,7 @@ test.describe('Phase 6 Public Display & Integrated E2E Workflow', () => {
 
       await displayPage.goto('/display');
       await expect(displayPage.getByTestId('display-status-badge')).toHaveText(
-        /LIVE/,
+        /Live/i,
       );
       await expect(
         displayPage.getByRole('heading', { name: 'Doctor 1' }),
@@ -203,13 +203,13 @@ test.describe('Phase 6 Public Display & Integrated E2E Workflow', () => {
         route.abort(),
       );
       await expect(displayPage.getByTestId('display-status-badge')).toHaveText(
-        /RECONNECTING/,
+        /Reconnecting/i,
         { timeout: 6000 },
       );
 
       await displayPage.unroute('**/rest/v1/rpc/get_public_queue');
       await expect(displayPage.getByTestId('display-status-badge')).toHaveText(
-        /LIVE/,
+        /Live/i,
         { timeout: 6000 },
       );
     } finally {

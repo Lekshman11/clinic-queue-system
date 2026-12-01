@@ -179,7 +179,7 @@ export function PatientRegistrationForm({
           label="Patient Name"
           type="text"
           maxLength={80}
-          placeholder="e.g., Synthetic Patient A"
+          placeholder="Patient full name"
           value={patientName}
           onChange={(e) => setPatientName(e.target.value)}
           error={fieldErrors.patientName}
@@ -209,7 +209,7 @@ export function PatientRegistrationForm({
             type="tel"
             inputMode="numeric"
             maxLength={10}
-            placeholder="10-digit synthetic number"
+            placeholder="10-digit mobile"
             value={mobile}
             onChange={(e) => setMobile(e.target.value)}
             error={fieldErrors.mobile}

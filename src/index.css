@@ -4,6 +4,9 @@
   html {
     font-family:
       'Inter',
+      'Noto Sans Tamil',
+      'Latha',
+      'Vijaya',
       ui-sans-serif,
       system-ui,
       -apple-system,
@@ -50,5 +53,26 @@
 
   .no-print {
     display: none !important;
+  }
+}
+
+@keyframes tokenHighlight {
+  0% {
+    background-color: rgba(20, 184, 166, 0.28);
+    transform: scale(1.03);
+  }
+  100% {
+    background-color: transparent;
+    transform: scale(1);
+  }
+}
+
+.token-change-highlight {
+  animation: tokenHighlight 1.2s ease-out 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .token-change-highlight {
+    animation: none;
   }
 }

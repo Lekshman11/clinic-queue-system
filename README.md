@@ -2,9 +2,9 @@
 
 ClinicFlow is a walk-in clinic queue management system built for the **JJCET 48-Hour Build Challenge (Option A)** for one clinic with two doctors (`Doctor 1` and `Doctor 2`), a secure front-desk workflow, an isolated doctor queue, and a number-only public waiting-room display.
 
-> **Current Status: Phases 1–6 Complete (Full Option A MVP Implemented)**
+> **Current Status: Phases 1–6 Complete + Production Verified + Bilingual Public Display**
 >
-> All six mandatory Option A workflows are implemented: React/Vite/Tailwind foundation (Phase 1), PostgreSQL schema/RLS/RPCs (Phase 2), Supabase Auth & role routing (Phase 3), Front-Desk Dashboard & Today's History (Phase 4), Doctor Queue Workspace (Phase 5), and Public Number-Only Waiting-Room Display with 2-second polling (Phase 6). Stretch features (EN/Tamil toggle, voice announcements, hourly analytics) are not implemented.
+> All six mandatory Option A features (foundation, PostgreSQL schema/RLS/RPCs, Supabase Auth & role routing, Front-Desk Dashboard, Doctor Queue Workspace, and Public Number-Only Waiting-Room Display with 2-second polling) are implemented and production-verified at `https://clinicflow-lejju.vercel.app/` (commit `1ad21dc`). Targeted UI refinements and the official English/Tamil (`English | தமிழ்`) bilingual public display stretch goal are implemented and locally validated, awaiting review for deployment.
 
 ---
 
@@ -94,8 +94,8 @@ clinic-queue-system/
 
 ---
 
-## Known Limitations (Phases 5–6)
+## Known Limitations (Current)
 
 - Overnight `waiting`/`serving` visits from prior `Asia/Kolkata` days remain in historical storage untouched and are excluded from today's active queue (MVP limitation).
-- Optional stretch items (EN/Tamil toggle, voice announcement, hourly analytics) are not implemented.
+- Optional P2 stretch items (voice announcements, hourly analytics) and QR self-check-in are intentionally not implemented.
 - Synthetic test data only; not intended for clinical production use.

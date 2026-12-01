@@ -53,8 +53,8 @@ export function LoginPage() {
               Staff Sign-in
             </h1>
             <p className="text-sm text-slate-600">
-              Sign in with your pre-provisioned front-desk or doctor account.
-              Your workspace is assigned automatically by your staff profile.
+              Sign in with your clinic staff account. We&apos;ll take you to
+              your assigned workspace.
             </p>
           </div>
         </div>

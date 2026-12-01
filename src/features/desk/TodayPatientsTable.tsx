@@ -187,16 +187,16 @@ export function TodayPatientsTable({
             <table className="w-full border-collapse text-left text-sm">
               <thead>
                 <tr className="border-b border-slate-200 text-xs font-semibold text-slate-500 uppercase">
-                  <th className="py-3 pr-3">Token</th>
-                  <th className="py-3 pr-3">Patient</th>
-                  <th className="py-3 pr-3">Age</th>
-                  <th className="py-3 pr-3">Mobile</th>
-                  <th className="py-3 pr-3">Doctor</th>
-                  <th className="py-3 pr-3">Status</th>
-                  <th className="py-3 pr-3">Registered</th>
-                  <th className="py-3 pr-3">Called</th>
-                  <th className="py-3 pr-3">Completed</th>
-                  <th className="py-3 text-right">Details</th>
+                  <th className="py-3 pr-4 whitespace-nowrap">Token</th>
+                  <th className="min-w-[160px] py-3 pr-4">Patient</th>
+                  <th className="py-3 pr-4 whitespace-nowrap">Age</th>
+                  <th className="py-3 pr-4 whitespace-nowrap">Mobile</th>
+                  <th className="min-w-[110px] py-3 pr-4 whitespace-nowrap">Doctor</th>
+                  <th className="py-3 pr-4 whitespace-nowrap">Status</th>
+                  <th className="py-3 pr-4 whitespace-nowrap">Registered</th>
+                  <th className="py-3 pr-4 whitespace-nowrap">Called</th>
+                  <th className="py-3 pr-4 whitespace-nowrap">Completed</th>
+                  <th className="py-3 text-right whitespace-nowrap">Details</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
@@ -209,34 +209,34 @@ export function TodayPatientsTable({
                   return (
                     <Fragment key={visit.id}>
                       <tr className="hover:bg-slate-50/70">
-                        <td className="py-3 pr-3 font-semibold text-teal-800 tabular-nums">
+                        <td className="py-3.5 pr-4 font-semibold whitespace-nowrap text-teal-800 tabular-nums">
                           {formatTokenNumber(visit.token_no)}
                         </td>
-                        <td className="py-3 pr-3 font-medium text-slate-900">
+                        <td className="py-3.5 pr-4 font-medium text-slate-900">
                           {visit.patient_name}
                         </td>
-                        <td className="py-3 pr-3 text-slate-700 tabular-nums">
+                        <td className="py-3.5 pr-4 whitespace-nowrap text-slate-700 tabular-nums">
                           {visit.age}
                         </td>
-                        <td className="py-3 pr-3 text-slate-700 tabular-nums">
+                        <td className="py-3.5 pr-4 whitespace-nowrap text-slate-700 tabular-nums">
                           {visit.mobile}
                         </td>
-                        <td className="py-3 pr-3 text-slate-700">
+                        <td className="py-3.5 pr-4 whitespace-nowrap text-slate-700">
                           {doctorLabel}
                         </td>
-                        <td className="py-3 pr-3">
+                        <td className="py-3.5 pr-4 whitespace-nowrap">
                           <Badge tone={meta.tone}>{meta.label}</Badge>
                         </td>
-                        <td className="py-3 pr-3 text-xs text-slate-600 tabular-nums">
+                        <td className="py-3.5 pr-4 text-xs whitespace-nowrap text-slate-700 tabular-nums">
                           {formatIstTime(visit.registered_at)}
                         </td>
-                        <td className="py-3 pr-3 text-xs text-slate-600 tabular-nums">
+                        <td className="py-3.5 pr-4 text-xs whitespace-nowrap text-slate-700 tabular-nums">
                           {formatIstTime(visit.called_at)}
                         </td>
-                        <td className="py-3 pr-3 text-xs text-slate-600 tabular-nums">
+                        <td className="py-3.5 pr-4 text-xs whitespace-nowrap text-slate-700 tabular-nums">
                           {formatIstTime(visit.completed_at)}
                         </td>
-                        <td className="py-3 text-right">
+                        <td className="py-3.5 text-right whitespace-nowrap">
                           <button
                             type="button"
                             onClick={() =>
