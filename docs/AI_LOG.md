@@ -116,3 +116,8 @@ This file records actual tools, prompts, decisions, and actions taken during dev
 - **Production Smoke Verification (`https://clinicflow-lejju.vercel.app/`):** Executed `tests/e2e/production.spec.ts` (**2/2 passed** in 22.6s) across separate `anon`, `desk1`, and `doctor1` contexts; created **1** synthetic visit (`Synthetic Prod E2E ...`), verified session restoration on refresh, role isolation, zero console errors, mobile layout, and observed public display update latencies of `1377 ms` (`Call Next`) and `2203 ms` (`Done`). Logged in `docs/PRODUCTION_TEST_RESULTS.md`.
 - **UI Refinements & Bilingual Display (`English | தமிழ்`):** Refined Landing, Login, Front-Desk table spacing/placeholders, Doctor terminology/primary button emphasis, and added lightweight typed English/Tamil translations (`displayTranslations.ts`), Tamil font stack, `lang` attribute switching, `localStorage` persistence, and `prefers-reduced-motion` token-change highlight on `/display`.
 - **Validation & Screenshots:** **22/22** Vitest tests passed, `auth.spec.ts` (**8/8**), `bilingual-and-screenshots.spec.ts` (**2/2**), and captured 8 updated screenshots in `docs/evidence/` (creating 1 synthetic visit `Synthetic UI Verify ...` during the `04_token_confirmation.png` capture).
+
+### Final UI Checkpoint & Post-Deploy Production Verification (01 Dec 2026, ~23:03 IST)
+- Committed final UI & bilingual display (`3be2f4f`: `feat(ui): finalize ClinicFlow interface and bilingual waiting-room display`) and pushed to `origin/main`.
+- Ran non-mutating Playwright verification against `https://clinicflow-lejju.vercel.app/` (`auth.spec.ts` 8/8 + `bilingual-and-screenshots.spec.ts` bilingual test 1/1 = **9/9 passed** in 26.6s, zero new synthetic records created).
+- Feature development frozen.
