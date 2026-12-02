@@ -198,9 +198,11 @@ describe('DisplayPage speech synthesis controls', () => {
       'aria-pressed',
       'true',
     );
+    expect(screen.queryByRole('button', { name: 'Test Sound' })).toBeNull();
 
     fireEvent.click(screen.getByRole('button', { name: 'தமிழ்' }));
     expect(screen.getByTestId('tamil-voice-notice')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'ஒலி சோதனை' })).toBeNull();
 
     fireEvent.click(screen.getByTestId('sound-toggle-btn'));
     expect(cancel).toHaveBeenCalled();

@@ -56,8 +56,7 @@ export function AppLayout() {
           <div className="flex flex-col gap-1">
             <BrandLogo tone="light" size="sm" showTagline />
             <p className="mt-1">
-              JJCET 48-Hour Build Challenge · Option A · Synthetic demonstration
-              data only.
+              Demo mode · Please do not enter real patient information.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-4 font-medium text-[#182320]">
@@ -73,6 +72,9 @@ export function AppLayout() {
             <Link to="/login" className="hover:underline">
               Staff Sign-in
             </Link>
+            <span className="font-normal text-[#4F5D57]">
+              © 2026 MuraiCare
+            </span>
           </div>
         </div>
       </footer>

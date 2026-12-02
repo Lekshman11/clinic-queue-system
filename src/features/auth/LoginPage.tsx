@@ -205,8 +205,7 @@ export function LoginPage() {
           </div>
 
           <p className="text-xs leading-relaxed text-[#4F5D57]">
-            Synthetic demonstration accounts only. Public sign-up and
-            self-service role switching are disabled.
+            Authorized clinic staff only.
           </p>
         </div>
 

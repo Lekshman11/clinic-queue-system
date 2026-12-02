@@ -27,7 +27,6 @@ export interface DisplayCopy {
   muteSound: string;
   soundOn: string;
   soundOff: string;
-  testSound: string;
   tamilVoiceUnavailable: string;
   speechUnsupported: string;
   currentTimeLabel: string;
@@ -60,7 +59,6 @@ export const DISPLAY_TRANSLATIONS: Record<DisplayLanguage, DisplayCopy> = {
     muteSound: 'Mute Sound',
     soundOn: 'Sound: On',
     soundOff: 'Sound: Muted',
-    testSound: 'Test Sound',
     tamilVoiceUnavailable:
       'Tamil voice is unavailable on this browser/device. Visual updates continue normally.',
     speechUnsupported:
@@ -93,7 +91,6 @@ export const DISPLAY_TRANSLATIONS: Record<DisplayLanguage, DisplayCopy> = {
     muteSound: 'ஒலி நிறுத்து',
     soundOn: 'ஒலி இயக்கத்தில்',
     soundOff: 'ஒலி நிறுத்தம்',
-    testSound: 'ஒலி சோதனை',
     tamilVoiceUnavailable:
       'இந்த உலாவியில் தமிழ் குரல் வசதி இல்லை. திரை எண்கள் தொடர்ந்து புதுப்பிக்கப்படும்.',
     speechUnsupported:

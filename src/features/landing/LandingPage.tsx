@@ -39,13 +39,13 @@ const workflowSteps = [
 const capabilities = [
   {
     icon: CheckCircle2,
-    title: 'Automatic queue tokens',
+    title: 'Automatic queue numbers',
     detail:
-      'Clinic-wide daily numbers start at 1 each IST morning and commit atomically inside PostgreSQL.',
+      'Clinic-wide daily numbers start at 1 each morning and advance in registration order.',
   },
   {
     icon: Stethoscope,
-    title: 'Separate doctor workspaces',
+    title: 'Private staff workspaces',
     detail:
       'Each doctor sees only their own assigned patients, with at most one active consultation at a time.',
   },
@@ -53,7 +53,7 @@ const capabilities = [
     icon: Monitor,
     title: 'Live waiting-room display',
     detail:
-      'Dedicated anonymous screen polling every two seconds with clear reconnection and empty states.',
+      'Dedicated screen refreshing every two seconds with clear reconnection and empty states.',
   },
   {
     icon: Languages,
@@ -65,25 +65,24 @@ const capabilities = [
     icon: Volume2,
     title: 'Optional voice announcements',
     detail:
-      'Waiting-room screens can announce newly called tokens in English or Tamil using browser speech synthesis when enabled.',
+      'Waiting-room screens can announce newly called tokens aloud when sound is enabled.',
   },
   {
     icon: Activity,
     title: 'Clinic Pulse operations view',
     detail:
-      'Front-desk staff see live average wait times, completion rate, hourly IST arrivals, and doctor workload.',
+      'Front-desk staff see average wait times, completion rate, hourly arrivals, and doctor workload.',
   },
   {
     icon: Clock,
     title: 'Live consultation timer',
-    detail:
-      'Doctors see elapsed consultation time derived from the authoritative database call timestamp.',
+    detail: 'See how long the current consultation has been running.',
   },
   {
     icon: ShieldCheck,
-    title: 'Database-enforced privacy',
+    title: 'Privacy by design',
     detail:
-      'Row Level Security and constrained functions prevent public exposure of patient names, ages, or mobile numbers.',
+      'Patient information stays within authorized staff workspaces. Public screens display queue numbers only.',
   },
 ];
 
@@ -133,7 +132,7 @@ export function LandingPage() {
                 Turn Progression
               </span>
               <span className="rounded bg-white/10 px-2 py-0.5 text-[11px]">
-                Sample Illustration
+                Illustrative queue preview
               </span>
             </div>
 
@@ -253,19 +252,6 @@ export function LandingPage() {
             );
           })}
         </div>
-      </section>
-
-      {/* Synthetic Demonstration Notice */}
-      <section
-        aria-label="Synthetic demonstration notice"
-        className="rounded-xl border border-[#E7C6B3] bg-[#FBF2EC] p-5 text-sm text-[#6E361E]"
-      >
-        <p className="font-semibold">Synthetic Demonstration Environment</p>
-        <p className="mt-1 leading-relaxed">
-          MuraiCare is built for the JJCET 48-Hour Build Challenge (Option A).
-          Use fictional test data only—do not enter real patient names, mobile
-          numbers, or clinical records.
-        </p>
       </section>
     </div>
   );

@@ -11,11 +11,11 @@ describe('speechAnnouncements', () => {
       'Token number zero zero seven. Please proceed to Doctor 1.',
     );
     expect(formatAnnouncementText(7, 'Doctor 1', 'ta')).toBe(
-      'வரிசை எண் 007. மருத்துவர் 1-இடம் செல்லவும்.',
+      'வரிசை எண் பூஜ்ஜியம் பூஜ்ஜியம் ஏழு. மருத்துவர் ஒன்று அறைக்குச் செல்லவும்.',
     );
   });
 
-  it('selects local en-IN/ta-IN voices and returns null when Tamil voice is missing', () => {
+  it('selects local en-IN/ta-IN voices (including ta_IN/ta-LK normalization) and returns null when Tamil voice is missing', () => {
     const voices = [
       { name: 'English US', lang: 'en-US', localService: true },
       { name: 'English India', lang: 'en-IN', localService: true },
@@ -23,11 +23,21 @@ describe('speechAnnouncements', () => {
     expect(selectVoiceForLanguage(voices, 'en')?.name).toBe('English India');
     expect(selectVoiceForLanguage(voices, 'ta')).toBeNull();
 
-    const withTamil = [
+    const withUnderscoreTamil = [
       ...voices,
-      { name: 'Tamil India', lang: 'ta-IN', localService: true },
+      { name: 'Tamil India', lang: 'ta_IN', localService: true },
     ];
-    expect(selectVoiceForLanguage(withTamil, 'ta')?.name).toBe('Tamil India');
+    expect(selectVoiceForLanguage(withUnderscoreTamil, 'ta')?.name).toBe(
+      'Tamil India',
+    );
+
+    const withSriLankaTamil = [
+      ...voices,
+      { name: 'Tamil LK', lang: 'ta-LK', localService: false },
+    ];
+    expect(selectVoiceForLanguage(withSriLankaTamil, 'ta')?.name).toBe(
+      'Tamil LK',
+    );
   });
 
   it('suppresses initial baseline, duplicates, nulls, stale snapshots, and supports simultaneous calls and new IST days', () => {

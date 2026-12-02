@@ -45,6 +45,7 @@ export function DisplayPage() {
   // Sound / speech synthesis state (disabled by default)
   const [soundEnabled, setSoundEnabled] = useState(false);
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
+  const [tamilSpeechFailed, setTamilSpeechFailed] = useState(false);
   const speechSupported = isSpeechSynthesisSupported();
 
   const prevTokensRef = useRef<Record<string, number | null>>({});
@@ -66,7 +67,10 @@ export function DisplayPage() {
     ? selectVoiceForLanguage(voices, language)
     : null;
   const tamilVoiceMissing =
-    soundEnabled && speechSupported && language === 'ta' && !selectedVoice;
+    soundEnabled &&
+    speechSupported &&
+    language === 'ta' &&
+    (!selectedVoice || tamilSpeechFailed);
 
   // 1-second IST wall clock
   useEffect(() => {
@@ -83,7 +87,7 @@ export function DisplayPage() {
     };
   }, [language]);
 
-  // Discover SpeechSynthesis voices
+  // Discover SpeechSynthesis voices (both event listener and onvoiceschanged fallback)
   useEffect(() => {
     if (!speechSupported) return;
 
@@ -92,13 +96,21 @@ export function DisplayPage() {
     };
 
     updateVoices();
-    window.speechSynthesis.addEventListener?.('voiceschanged', updateVoices);
+    const synth = window.speechSynthesis;
+    synth.addEventListener?.('voiceschanged', updateVoices);
+    const prevHandler = synth.onvoiceschanged;
+    synth.onvoiceschanged = (ev) => {
+      updateVoices();
+      if (typeof prevHandler === 'function') {
+        prevHandler.call(synth, ev);
+      }
+    };
     return () => {
-      window.speechSynthesis?.removeEventListener?.(
-        'voiceschanged',
-        updateVoices,
-      );
-      window.speechSynthesis?.cancel();
+      synth.removeEventListener?.('voiceschanged', updateVoices);
+      if (synth.onvoiceschanged) {
+        synth.onvoiceschanged = prevHandler ?? null;
+      }
+      synth.cancel();
     };
   }, [speechSupported]);
 
@@ -154,7 +166,7 @@ export function DisplayPage() {
     const utterance = new SpeechSynthesisUtterance(
       formatAnnouncementText(next.tokenNo, next.doctorLabel, language),
     );
-    utterance.lang = language === 'ta' ? 'ta-IN' : 'en-IN';
+    utterance.lang = selectedVoice?.lang || (language === 'ta' ? 'ta-IN' : 'en-IN');
     if (selectedVoice) {
       utterance.voice = selectedVoice;
     }
@@ -166,6 +178,9 @@ export function DisplayPage() {
     };
     utterance.onerror = () => {
       isSpeakingRef.current = false;
+      if (language === 'ta') {
+        setTamilSpeechFailed(true);
+      }
       processQueueRef.current();
     };
 
@@ -201,7 +216,9 @@ export function DisplayPage() {
   function handleLanguageChange(nextLang: DisplayLanguage) {
     setLanguage(nextLang);
     saveDisplayLanguage(nextLang);
+    setTamilSpeechFailed(false);
     if (speechSupported) {
+      setVoices(window.speechSynthesis.getVoices());
       speechQueueRef.current = [];
       isSpeakingRef.current = false;
       window.speechSynthesis.cancel();
@@ -212,11 +229,14 @@ export function DisplayPage() {
     if (!speechSupported) return;
     if (soundEnabled) {
       setSoundEnabled(false);
+      setTamilSpeechFailed(false);
       speechQueueRef.current = [];
       isSpeakingRef.current = false;
       window.speechSynthesis.cancel();
     } else {
-      // Establish fresh baseline on enable so existing serving tokens are not re-spoken
+      // Refresh voice list on user gesture and establish fresh baseline
+      setVoices(window.speechSynthesis.getVoices());
+      setTamilSpeechFailed(false);
       const todayKey = getIstDateKey();
       const { nextByDoctor } = diffNewlyServingTokens({
         panels,
@@ -229,22 +249,6 @@ export function DisplayPage() {
       baselineReadyRef.current = true;
       setSoundEnabled(true);
     }
-  }
-
-  function handleTestSound() {
-    if (!speechSupported || !soundEnabled) return;
-    if (language === 'ta' && !selectedVoice) return;
-
-    window.speechSynthesis.cancel();
-    const firstDoctor = panels[0]?.doctor_label ?? 'Doctor 1';
-    const utterance = new SpeechSynthesisUtterance(
-      formatAnnouncementText(1, firstDoctor, language),
-    );
-    utterance.lang = language === 'ta' ? 'ta-IN' : 'en-IN';
-    if (selectedVoice) {
-      utterance.voice = selectedVoice;
-    }
-    window.speechSynthesis.speak(utterance);
   }
 
   async function toggleFullscreen() {
@@ -349,16 +353,6 @@ export function DisplayPage() {
               )}
               <span>{soundEnabled ? copy.soundOn : copy.soundOff}</span>
             </button>
-
-            {soundEnabled && speechSupported && !tamilVoiceMissing ? (
-              <button
-                type="button"
-                onClick={handleTestSound}
-                className="inline-flex min-h-[44px] items-center rounded-lg border border-white/20 bg-white/5 px-3 py-2 text-xs font-medium text-[#DCE7D7] hover:bg-white/15"
-              >
-                {copy.testSound}
-              </button>
-            ) : null}
 
             {/* Live / Reconnecting Badge */}
             {connectionStatus === 'live' ? (

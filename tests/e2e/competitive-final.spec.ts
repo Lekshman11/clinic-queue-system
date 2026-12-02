@@ -60,11 +60,13 @@ test.describe('MuraiCare Competitive Features & Final Evidence', () => {
         p.on('pageerror', (e) => errors.push(e.message));
       }
 
-      // 1. Landing page
+      // 1. Landing page (verify clean production copy without competition jargon)
       await deskPage.goto('/');
       await expect(
         deskPage.getByRole('heading', { name: /Less waiting\. More caring\./i }),
       ).toBeVisible();
+      const landingText = await deskPage.locator('body').innerText();
+      expect(landingText).not.toMatch(/JJCET|48-Hour|Option A|Synthetic/i);
       await deskPage.screenshot({ path: `${outDir}/01_landing_page.png` });
 
       // 2. Staff login
@@ -72,6 +74,8 @@ test.describe('MuraiCare Competitive Features & Final Evidence', () => {
       await expect(
         deskPage.getByText(/Sign in with your clinic staff account/i),
       ).toBeVisible();
+      const loginText = await deskPage.locator('body').innerText();
+      expect(loginText).not.toMatch(/JJCET|Option A|Synthetic/i);
       await deskPage.screenshot({ path: `${outDir}/02_staff_login.png` });
 
       // 3. Front-desk dashboard + register 1 synthetic visit
@@ -200,12 +204,15 @@ test.describe('MuraiCare Competitive Features & Final Evidence', () => {
       await expect(enBtn).toHaveAttribute('aria-pressed', 'true');
       await expect(taBtn).toHaveAttribute('aria-pressed', 'false');
 
-      // Test sound toggle
+      // Test sound toggle & confirm Test Sound button is removed
       const soundBtn = displayPage.getByTestId('sound-toggle-btn');
       if (await soundBtn.isEnabled()) {
         await soundBtn.click();
         await expect(soundBtn).toHaveAttribute('aria-pressed', 'true');
       }
+      await expect(
+        displayPage.getByRole('button', { name: 'Test Sound' }),
+      ).toHaveCount(0);
 
       await displayPage.screenshot({
         path: `${outDir}/08_display_english_tv.png`,

@@ -198,8 +198,8 @@ export function StaffLayout() {
         </main>
         <footer className="border-t border-[#DCD8CE] bg-[#FAF8F4] px-4 py-3 text-xs text-[#4F5D57] sm:px-6 lg:px-8">
           <div className="mx-auto flex max-w-6xl flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
-            <span>MuraiCare Staff Workspace · Database RLS Enforced</span>
-            <span>Synthetic demonstration data only</span>
+            <span>MuraiCare · Staff Workspace</span>
+            <span>Demo mode · Use fictional patient details only.</span>
           </div>
         </footer>
       </div>

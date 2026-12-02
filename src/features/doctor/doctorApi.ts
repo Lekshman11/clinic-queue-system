@@ -104,7 +104,7 @@ export async function callNextRpc(): Promise<CallNextResponse> {
     }
 
     throw new DoctorRpcError(
-      'Network error during Call Next. Reconciling authoritative queue state...',
+      'Network error while calling next patient. Refreshing queue status...',
       { isUncertainOutcome: true },
     );
   }

@@ -27,6 +27,23 @@ const EN_DIGITS = [
   'nine',
 ];
 
+const TA_DIGITS = [
+  'பூஜ்ஜியம்',
+  'ஒன்று',
+  'இரண்டு',
+  'மூன்று',
+  'நான்கு',
+  'ஐந்து',
+  'ஆறு',
+  'ஏழு',
+  'எட்டு',
+  'ஒன்பது',
+];
+
+function normalizeLangTag(lang: string): string {
+  return lang.replace(/_/g, '-').trim().toLowerCase();
+}
+
 export function getIstDateKey(now: Date = new Date()): string {
   return new Intl.DateTimeFormat('en-CA', {
     timeZone: 'Asia/Kolkata',
@@ -54,23 +71,44 @@ export function selectVoiceForLanguage<T extends SpeechVoiceLike>(
   const targetExact = language === 'ta' ? 'ta-in' : 'en-in';
   const targetPrefix = language === 'ta' ? 'ta' : 'en';
 
-  const matching = voices.filter((v) =>
-    v.lang.toLowerCase().startsWith(targetPrefix),
-  );
+  const matching = voices.filter((v) => {
+    const norm = normalizeLangTag(v.lang);
+    if (norm === targetPrefix || norm.startsWith(`${targetPrefix}-`)) {
+      return true;
+    }
+    if (language === 'ta' && v.name.toLowerCase().includes('tamil')) {
+      return true;
+    }
+    return false;
+  });
   if (matching.length === 0) return null;
 
   const exactLocal = matching.find(
-    (v) => v.lang.toLowerCase() === targetExact && v.localService,
+    (v) => normalizeLangTag(v.lang) === targetExact && v.localService,
   );
   if (exactLocal) return exactLocal;
 
-  const exactAny = matching.find((v) => v.lang.toLowerCase() === targetExact);
+  const exactAny = matching.find(
+    (v) => normalizeLangTag(v.lang) === targetExact,
+  );
   if (exactAny) return exactAny;
 
   const prefixLocal = matching.find((v) => v.localService);
   if (prefixLocal) return prefixLocal;
 
   return matching[0];
+}
+
+function speakDigits(padded: string, digits: readonly string[]): string {
+  return padded
+    .split('')
+    .map((ch) => digits[Number(ch)] ?? ch)
+    .join(' ');
+}
+
+function translateDoctorForTamilSpeech(doctorLabel: string): string {
+  const taDoctor = translateDoctorLabel(doctorLabel, 'ta');
+  return taDoctor.replace(/\b(\d)\b/g, (_, d: string) => TA_DIGITS[Number(d)] ?? d);
 }
 
 export function formatAnnouncementText(
@@ -81,14 +119,12 @@ export function formatAnnouncementText(
   const padded = formatTokenNumber(tokenNo);
 
   if (language === 'ta') {
-    const taDoctor = translateDoctorLabel(doctorLabel, 'ta');
-    return `வரிசை எண் ${padded}. ${taDoctor}-இடம் செல்லவும்.`;
+    const spokenDigits = speakDigits(padded, TA_DIGITS);
+    const taDoctor = translateDoctorForTamilSpeech(doctorLabel);
+    return `வரிசை எண் ${spokenDigits}. ${taDoctor} அறைக்குச் செல்லவும்.`;
   }
 
-  const spokenDigits = padded
-    .split('')
-    .map((ch) => EN_DIGITS[Number(ch)] ?? ch)
-    .join(' ');
+  const spokenDigits = speakDigits(padded, EN_DIGITS);
   return `Token number ${spokenDigits}. Please proceed to ${doctorLabel}.`;
 }
 

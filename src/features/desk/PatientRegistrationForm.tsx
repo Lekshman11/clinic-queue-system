@@ -130,7 +130,7 @@ export function PatientRegistrationForm({
           Register Walk-in Patient
         </h2>
         <p className="mt-1 text-xs text-[#4F5D57]">
-          Issues the next clinic-wide daily turn number atomically.
+          Register a patient and automatically issue the next queue number.
         </p>
       </div>
 
@@ -180,7 +180,7 @@ export function PatientRegistrationForm({
           type="text"
           maxLength={80}
           placeholder="Patient full name"
-          hint="Synthetic test names only (1–80 characters)."
+          hint="Enter a patient name (1–80 characters)."
           value={patientName}
           onChange={(e) => setPatientName(e.target.value)}
           error={fieldErrors.patientName}
@@ -261,6 +261,10 @@ export function PatientRegistrationForm({
         >
           {submitting ? 'Issuing Token...' : 'Register & Issue Token'}
         </Button>
+
+        <p className="text-center text-xs text-[#4F5D57]">
+          Demo mode. Use fictional patient details only.
+        </p>
       </form>
     </Card>
   );

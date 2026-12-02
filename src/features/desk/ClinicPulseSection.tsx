@@ -72,8 +72,7 @@ export function ClinicPulseSection({
               Clinic Pulse
             </h2>
             <p className="text-xs text-[#4F5D57]">
-              Live operational analytics derived from today&apos;s authorized
-              visits (IST).
+              Today&apos;s clinic performance at a glance.
             </p>
           </div>
         </div>
