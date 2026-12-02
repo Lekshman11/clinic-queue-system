@@ -19,16 +19,17 @@ export function AppRouter() {
       <BrowserRouter>
         <Routes>
           <Route path="/display" element={<DisplayPage />} />
+          <Route
+            path="/login"
+            element={
+              <PublicOnlyLoginRoute>
+                <LoginPage />
+              </PublicOnlyLoginRoute>
+            }
+          />
+
           <Route element={<AppLayout />}>
             <Route path="/" element={<LandingPage />} />
-            <Route
-              path="/login"
-              element={
-                <PublicOnlyLoginRoute>
-                  <LoginPage />
-                </PublicOnlyLoginRoute>
-              }
-            />
             <Route path="*" element={<NotFoundPage />} />
           </Route>
 

@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { Button } from '../../components/ui/Button';
 import { formatIstDate, formatIstTime } from '../../lib/time';
+import { ClinicPulseSection } from './ClinicPulseSection';
 import { DashboardStats } from './DashboardStats';
 import type { RegisterVisitResult } from './deskTypes';
 import { computeDeskStats } from './deskValidation';
@@ -43,43 +43,38 @@ export function DeskDashboardPage() {
 
   return (
     <div className="space-y-6">
-      {/* Header row */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-2 border-b border-[#DCD8CE] pb-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
+          <p className="text-xs font-semibold tracking-wider text-[#173D36] uppercase">
+            Front Desk Command Center
+          </p>
+          <h1 className="font-heading mt-0.5 text-2xl font-bold tracking-tight text-[#182320] sm:text-3xl">
             Front Desk Workspace
           </h1>
-          <p className="mt-1 text-sm text-slate-600">
-            Clinic Business Date (IST):{' '}
-            <span className="font-medium text-slate-900">
-              {formatIstDate()}
-            </span>
-            {lastUpdatedAt ? (
-              <span className="ml-2 text-xs text-slate-500">
-                · Updated {formatIstTime(lastUpdatedAt)}
-              </span>
-            ) : null}
-          </p>
         </div>
-
-        <Link
-          to="/display"
-          className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-800 shadow-xs transition-colors hover:bg-slate-50"
-        >
-          Open Public Display &rarr;
-        </Link>
+        <p className="text-xs text-[#4F5D57] sm:text-right">
+          Business Date (IST):{' '}
+          <span className="font-semibold text-[#182320]">
+            {formatIstDate()}
+          </span>
+          {lastUpdatedAt ? (
+            <span className="ml-2 tabular-nums">
+              · Synced {formatIstTime(lastUpdatedAt)}
+            </span>
+          ) : null}
+        </p>
       </div>
 
       {staleWarning ? (
         <div
-          className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-amber-200 bg-amber-50 px-4 py-2.5 text-xs font-medium text-amber-900"
+          className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#E7C6B3] bg-[#FBF2EC] px-4 py-2.5 text-xs font-medium text-[#8F4A2B]"
           role="status"
         >
           <span>{staleWarning}</span>
           <button
             type="button"
             onClick={() => void refreshNow()}
-            className="underline hover:text-amber-950"
+            className="underline hover:text-[#6E361E]"
           >
             Retry now
           </button>
@@ -88,7 +83,7 @@ export function DeskDashboardPage() {
 
       {errorMessage ? (
         <div
-          className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800"
+          className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#E7C6B3] bg-[#FBF2EC] p-4 text-sm text-[#8F4A2B]"
           role="alert"
         >
           <span>{errorMessage}</span>
@@ -127,7 +122,12 @@ export function DeskDashboardPage() {
           />
         </div>
       </div>
+
+      <ClinicPulseSection
+        visits={visits}
+        doctors={doctors}
+        loading={loading}
+      />
     </div>
   );
 }
-

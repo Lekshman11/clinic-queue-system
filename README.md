@@ -1,10 +1,12 @@
-# ClinicFlow — Clinic Queue Management (Option A)
+# MuraiCare (formerly ClinicFlow) — Clinic Queue Management (Option A)
 
-ClinicFlow is a walk-in clinic queue management system built for the **JJCET 48-Hour Build Challenge (Option A)** for one clinic with two doctors (`Doctor 1` and `Doctor 2`), a secure front-desk workflow, an isolated doctor queue, and a number-only public waiting-room display.
+**MuraiCare** (*Every turn matters.*) is a walk-in clinic queue management system built for the **JJCET 48-Hour Build Challenge (Option A)** for one clinic with two doctors (`Doctor 1` and `Doctor 2`), a secure front-desk workflow, an isolated doctor queue, and a number-only bilingual public waiting-room display.
 
-> **Current Status: Phases 1–6 Complete + Production Verified + Bilingual Public Display**
+*(Historical note: Initially built and deployed at `v1.0-stable` as **ClinicFlow**, then rebranded to **MuraiCare** on branch `redesign/muraicare` while preserving all database contracts, RLS policies, RPCs, and test history.)*
+
+> **Current Status: MuraiCare Competitive Enhancements Complete on `redesign/muraicare` (Awaiting Review)**
 >
-> All six mandatory Option A features (foundation, PostgreSQL schema/RLS/RPCs, Supabase Auth & role routing, Front-Desk Dashboard, Doctor Queue Workspace, and Public Number-Only Waiting-Room Display with 2-second polling) are implemented and production-verified at `https://clinicflow-lejju.vercel.app/` (commit `1ad21dc`). Targeted UI refinements and the official English/Tamil (`English | தமிழ்`) bilingual public display stretch goal are implemented and locally validated, awaiting review for deployment.
+> All six mandatory Option A features, the MuraiCare rebrand/design system, and competitive enhancements (**Clinic Pulse** operational analytics, **Live Consultation Timer**, **English/Tamil Voice Announcements**, and **TV Display Polish**) are implemented and locally validated (`34/34` Vitest, Playwright E2E, `lint`, `typecheck`, `build`). Production (`https://clinicflow-lejju.vercel.app/`) currently serves `v1.0-stable` (`1068f27`) until `redesign/muraicare` is reviewed and merged.
 
 ---
 

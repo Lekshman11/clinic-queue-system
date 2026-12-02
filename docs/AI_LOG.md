@@ -121,3 +121,26 @@ This file records actual tools, prompts, decisions, and actions taken during dev
 - Committed final UI & bilingual display (`3be2f4f`: `feat(ui): finalize ClinicFlow interface and bilingual waiting-room display`) and pushed to `origin/main`.
 - Ran non-mutating Playwright verification against `https://clinicflow-lejju.vercel.app/` (`auth.spec.ts` 8/8 + `bilingual-and-screenshots.spec.ts` bilingual test 1/1 = **9/9 passed** in 26.6s, zero new synthetic records created).
 - Feature development frozen.
+
+---
+
+## MuraiCare Rebranding & UI/UX Redesign (`redesign/muraicare` — 02 Dec 2026, ~10:00 IST)
+
+### Preparation & Baseline
+- Tagged verified baseline `1068f27c36dd6678ff4be915633f2d881d8373c9` as `v1.0-stable` and branched `redesign/muraicare`.
+- Confirmed today's IST (`02 Dec 2026`) production public queue is cleanly empty via non-mutating `get_public_queue()`.
+
+### Redesign & Validation
+- **Brand & Tokens:** Created `BrandMark`, `BrandLogo`, `public/favicon.svg`, and semantic tokens (`#173D36` forest, `#F5F2EB` ivory, `#DCE7D7` sage, `#D0E787` lime, `#182320` charcoal, `#C77C59` terracotta) with locally bundled `@fontsource` fonts (`Manrope`, `Inter`, `Space Grotesk`, `Noto Sans Tamil`) and `lucide-react` icons.
+- **Screens Redesigned:** Editorial `LandingPage`, split-screen `LoginPage`, forest-green sidebar `StaffLayout`, `AuthStateViews`, `NotFoundPage`, Front-Desk Command Center (including clinic-slip `QueueTokenConfirmation` and 3-step `PatientTimeline`), Doctor Consultation Workspace (`CurrentPatientCard`, `UpcomingPatientsQueue`, `DoctorPatientHistory`), and deep-forest/lime bilingual `DisplayPage`.
+- **Validation:** `lint`, `typecheck`, `Vitest` (**22/22 passed**), `vite build`, `auth.spec.ts` (**8/8 passed**), and `redesign-verify.spec.ts` (**1/1 passed** across `1440x900`, `1280x800`, `768x1024`, `390x844`, `360x800`, `1920x1080`, zero console errors, capturing 12 screenshots in `docs/evidence/redesign/` and creating **1** synthetic visit `Synthetic MuraiCare ...` which was called and completed).
+- **Documentation:** Created `docs/DESIGN_SYSTEM.md` and updated `README.md`.
+- **Daily Reset Observation (02 Dec 2026):** During morning verification on `02 Dec 2026` IST, the first synthetic registration (`Synthetic MuraiCare ...`) received token `001` (matching `get_public_queue()` returning empty queues at `09:50 IST`). This confirms the `Asia/Kolkata` daily counter reset in live operation; it does not replace controlled midnight concurrency or historical-idempotency SQL fixture tests.
+
+### Competitive Enhancements & Final Polish (`redesign/muraicare` — 02 Dec 2026, ~10:15 IST)
+- **Local Checkpoint:** Committed MuraiCare redesign (`af6ce8a`: `feat(brand): rebrand ClinicFlow as MuraiCare with custom responsive design system`) on `redesign/muraicare` (preserving `v1.0-stable` and `main`).
+- **Clinic Pulse (`/desk`):** Implemented `clinicPulseAnalytics.ts` and `ClinicPulseSection.tsx` (Average Wait Time, Completion Rate, Longest Current Elapsed Wait, Hourly IST Arrivals bar chart + accessible table, Doctor Workload stacked bars) from existing authorized visits.
+- **Consultation Timer (`/doctor`):** Implemented `consultationTimer.ts` and integrated live 1-second wall-clock `MM:SS` / `HH:MM:SS` timer in `CurrentPatientCard.tsx`, tightened vertical spacing so `Done` stays above the fold at `1280x800`.
+- **Voice Announcements & TV Polish (`/display`):** Implemented `speechAnnouncements.ts` (serialized Web Speech API queue, `en-IN`/`ta-IN` voice selection, baseline/duplicate/stale suppression, missing Tamil voice notice, mute cancellation), added independent IST clock/date, widened TV layout (`max-w-[1680px]`), and verified active-language button contrast.
+- **Visual Refinements:** Stacked `QueueTokenConfirmation` buttons cleanly, added tablet horizontal-scroll hint on `TodayPatientsTable`, added queue-flow illustration to `LoginPage` brand panel, and updated `LandingPage` capabilities.
+- **Validation:** `lint`, `typecheck`, **34/34** Vitest tests, `vite build`, `auth.spec.ts` (**8/8**), and `competitive-final.spec.ts` (**1/1**, creating **1** synthetic visit `Synthetic Final Demo ...`, called and completed cleanly, capturing 10 screenshots in `docs/evidence/final/`). Created `docs/ENHANCEMENTS.md` and updated feature docs.

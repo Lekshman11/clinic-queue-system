@@ -125,18 +125,18 @@ export function PatientRegistrationForm({
 
   return (
     <Card className="space-y-5">
-      <div>
-        <h2 className="text-lg font-semibold text-slate-900">
+      <div className="border-b border-[#ECE9E1] pb-4">
+        <h2 className="font-heading text-lg font-semibold text-[#182320]">
           Register Walk-in Patient
         </h2>
-        <p className="mt-1 text-sm text-slate-600">
-          Issue the next clinic-wide daily queue token atomically.
+        <p className="mt-1 text-xs text-[#4F5D57]">
+          Issues the next clinic-wide daily turn number atomically.
         </p>
       </div>
 
       {submitError ? (
         <div
-          className="rounded-lg border border-rose-200 bg-rose-50 p-3.5 text-sm font-medium text-rose-800"
+          className="rounded-lg border border-[#E7C6B3] bg-[#FBF2EC] p-3.5 text-sm font-medium text-[#8F4A2B]"
           role="alert"
         >
           {submitError}
@@ -145,11 +145,11 @@ export function PatientRegistrationForm({
 
       {pendingRetry ? (
         <div
-          className="space-y-3 rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950"
+          className="space-y-3 rounded-lg border border-[#E7C6B3] bg-[#FBF2EC] p-4 text-sm text-[#6E361E]"
           role="alert"
         >
           <p className="font-semibold">Outcome Uncertain — Safe Retry Ready</p>
-          <p className="text-amber-900">{pendingRetry.message}</p>
+          <p>{pendingRetry.message}</p>
           <div className="flex flex-wrap gap-2.5 pt-1">
             <Button
               variant="primary"
@@ -163,7 +163,7 @@ export function PatientRegistrationForm({
               onClick={resetForNewRegistration}
               disabled={submitting}
             >
-              Discard & Start New
+              Discard &amp; Start New
             </Button>
           </div>
         </div>
@@ -180,6 +180,7 @@ export function PatientRegistrationForm({
           type="text"
           maxLength={80}
           placeholder="Patient full name"
+          hint="Synthetic test names only (1–80 characters)."
           value={patientName}
           onChange={(e) => setPatientName(e.target.value)}
           error={fieldErrors.patientName}
@@ -221,7 +222,7 @@ export function PatientRegistrationForm({
         <div className="flex flex-col gap-1.5">
           <label
             htmlFor="reg-doctor"
-            className="text-sm font-medium text-slate-800"
+            className="text-sm font-medium text-[#182320]"
           >
             Assigned Doctor
           </label>
@@ -231,8 +232,8 @@ export function PatientRegistrationForm({
             onChange={(e) => setDoctorId(e.target.value)}
             disabled={doctorsLoading || submitting || Boolean(pendingRetry)}
             aria-invalid={fieldErrors.doctorId ? 'true' : undefined}
-            className={`min-h-[44px] w-full rounded-lg border bg-white px-3.5 py-2 text-sm text-slate-900 transition-colors focus:border-teal-600 focus:outline-none ${
-              fieldErrors.doctorId ? 'border-rose-500' : 'border-slate-300'
+            className={`min-h-[44px] w-full rounded-lg border bg-white px-3.5 py-2 text-sm text-[#182320] transition-colors focus:border-[#173D36] focus:outline-none ${
+              fieldErrors.doctorId ? 'border-[#C77C59]' : 'border-[#DCD8CE]'
             }`}
             required
           >
@@ -246,7 +247,7 @@ export function PatientRegistrationForm({
             ))}
           </select>
           {fieldErrors.doctorId ? (
-            <p className="text-xs font-medium text-rose-600" role="alert">
+            <p className="text-xs font-medium text-[#9D4E2E]" role="alert">
               {fieldErrors.doctorId}
             </p>
           ) : null}
@@ -264,4 +265,3 @@ export function PatientRegistrationForm({
     </Card>
   );
 }
-

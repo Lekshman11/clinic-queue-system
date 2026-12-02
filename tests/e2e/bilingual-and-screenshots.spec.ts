@@ -105,7 +105,7 @@ test.describe('Bilingual Public Display & Updated Evidence Screenshots', () => {
       // 1. Finished landing page
       await deskPage.goto('/');
       await expect(
-        deskPage.getByRole('heading', { name: /How ClinicFlow Works/i }),
+        deskPage.getByRole('heading', { name: /Less waiting\. More caring\./i }),
       ).toBeVisible();
       await deskPage.screenshot({
         path: 'docs/evidence/01_landing_page.png',

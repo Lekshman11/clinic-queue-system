@@ -33,7 +33,7 @@ test.describe('Phase 3 Authentication & Role-Based Routing', () => {
 
     await page.goto('/');
     await expect(
-      page.getByRole('heading', { name: /Clinic queue management/i }),
+      page.getByRole('heading', { name: /Less waiting\. More caring\./i }),
     ).toBeVisible();
 
     await page.goto('/display');

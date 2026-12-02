@@ -9,11 +9,11 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    'bg-teal-700 text-white hover:bg-teal-800 active:bg-teal-900 border border-transparent shadow-xs',
+    'bg-[#173D36] text-[#F5F2EB] hover:bg-[#112E29] active:bg-[#0D2420] border border-transparent',
   secondary:
-    'bg-white text-slate-800 hover:bg-slate-50 active:bg-slate-100 border border-slate-300 shadow-xs',
+    'bg-white text-[#182320] hover:bg-[#FAF8F4] active:bg-[#EFECE4] border border-[#DCD8CE]',
   ghost:
-    'bg-transparent text-slate-700 hover:bg-slate-100 active:bg-slate-200 border border-transparent',
+    'bg-transparent text-[#182320] hover:bg-[#DCE7D7]/50 active:bg-[#DCE7D7] border border-transparent',
 };
 
 export function Button({
@@ -26,11 +26,10 @@ export function Button({
   return (
     <button
       type={type}
-      className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${variantClasses[variant]} ${className}`}
+      className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-45 ${variantClasses[variant]} ${className}`}
       {...props}
     >
       {children}
     </button>
   );
 }
-

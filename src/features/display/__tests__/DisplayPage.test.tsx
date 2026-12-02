@@ -137,3 +137,74 @@ describe('DisplayPage, translations & usePublicQueue', () => {
     expect(spy).toHaveBeenCalledTimes(3);
   });
 });
+
+describe('DisplayPage speech synthesis controls', () => {
+  it('shows unavailable notice when SpeechSynthesis is unsupported', async () => {
+    vi.spyOn(displayApi, 'fetchPublicQueue').mockResolvedValue([
+      { doctor_label: 'Doctor 1', current_token: null, next_tokens: [] },
+    ]);
+
+    render(<DisplayPage />);
+    await waitFor(() => {
+      expect(screen.getByTestId('sound-toggle-btn')).toBeDisabled();
+    });
+    expect(
+      screen.getByText(
+        'Voice announcements are not supported in this browser.',
+      ),
+    ).toBeInTheDocument();
+  });
+
+  it('shows Tamil voice unavailable notice when Tamil is active without a Tamil voice, and cancels speech on mute', async () => {
+    const cancel = vi.fn();
+    const speak = vi.fn();
+    const getVoices = vi.fn(() => [
+      { name: 'English India', lang: 'en-IN', localService: true },
+    ]);
+
+    Object.defineProperty(window, 'speechSynthesis', {
+      configurable: true,
+      value: {
+        cancel,
+        speak,
+        getVoices,
+        addEventListener: vi.fn(),
+        removeEventListener: vi.fn(),
+      },
+    });
+    (window as unknown as Record<string, unknown>).SpeechSynthesisUtterance =
+      class MockUtterance {
+        text: string;
+        lang = '';
+        voice: unknown = null;
+        onend: (() => void) | null = null;
+        onerror: (() => void) | null = null;
+        constructor(text: string) {
+          this.text = text;
+        }
+      };
+
+    vi.spyOn(displayApi, 'fetchPublicQueue').mockResolvedValue([
+      { doctor_label: 'Doctor 1', current_token: 1, next_tokens: [] },
+    ]);
+
+    render(<DisplayPage />);
+    await waitFor(() => {
+      expect(screen.getByTestId('sound-toggle-btn')).toBeEnabled();
+    });
+
+    fireEvent.click(screen.getByTestId('sound-toggle-btn'));
+    expect(screen.getByTestId('sound-toggle-btn')).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'தமிழ்' }));
+    expect(screen.getByTestId('tamil-voice-notice')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByTestId('sound-toggle-btn'));
+    expect(cancel).toHaveBeenCalled();
+
+    delete (window as unknown as Record<string, unknown>).speechSynthesis;
+  });
+});

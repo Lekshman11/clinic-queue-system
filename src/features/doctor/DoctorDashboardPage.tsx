@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { RefreshCw } from 'lucide-react';
 import { Button } from '../../components/ui/Button';
 import { formatIstDate, formatIstTime } from '../../lib/time';
 import { CurrentPatientCard } from './CurrentPatientCard';
@@ -30,55 +30,54 @@ export function DoctorDashboardPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-3 border-b border-[#DCD8CE] pb-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
+          <p className="text-xs font-semibold tracking-wider text-[#173D36] uppercase">
+            Consultation Workspace ·{' '}
+            {doctor?.display_label ?? 'Assigned Doctor'}
+          </p>
+          <h1 className="font-heading mt-0.5 text-2xl font-bold tracking-tight text-[#182320] sm:text-3xl">
             Doctor Queue Workspace
           </h1>
-          <p className="mt-1 text-sm text-slate-600">
-            Assigned Queue:{' '}
-            <span className="font-semibold text-teal-800">
-              {doctor?.display_label ?? 'Assigned Doctor'}
-            </span>{' '}
-            · Business Date (IST):{' '}
-            <span className="font-medium text-slate-900">
+        </div>
+
+        <div className="flex flex-wrap items-center gap-3">
+          <p className="text-xs text-[#4F5D57]">
+            Date (IST):{' '}
+            <span className="font-semibold text-[#182320]">
               {formatIstDate()}
             </span>
             {lastUpdatedAt ? (
-              <span className="ml-2 text-xs text-slate-500">
-                · Updated {formatIstTime(lastUpdatedAt)}
+              <span className="ml-2 tabular-nums">
+                · Synced {formatIstTime(lastUpdatedAt)}
               </span>
             ) : null}
           </p>
-        </div>
-
-        <div className="flex flex-wrap gap-2.5">
           <Button
             variant="secondary"
             onClick={() => void refreshNow()}
             disabled={loading || refreshing}
+            className="px-3.5"
           >
+            <RefreshCw
+              className={`h-4 w-4 ${refreshing ? 'animate-spin' : ''}`}
+              aria-hidden="true"
+            />
             {refreshing ? 'Refreshing...' : 'Refresh'}
           </Button>
-          <Link
-            to="/display"
-            className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-800 shadow-xs transition-colors hover:bg-slate-50"
-          >
-            Public Display &rarr;
-          </Link>
         </div>
       </div>
 
       {staleWarning ? (
         <div
-          className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-amber-200 bg-amber-50 px-4 py-2.5 text-xs font-medium text-amber-900"
+          className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#E7C6B3] bg-[#FBF2EC] px-4 py-2.5 text-xs font-medium text-[#8F4A2B]"
           role="status"
         >
           <span>{staleWarning}</span>
           <button
             type="button"
             onClick={() => void refreshNow()}
-            className="underline hover:text-amber-950"
+            className="underline hover:text-[#6E361E]"
           >
             Retry now
           </button>
@@ -89,8 +88,8 @@ export function DoctorDashboardPage() {
         <div
           className={`rounded-lg border px-4 py-3 text-sm font-medium ${
             actionNotice.tone === 'error'
-              ? 'border-rose-200 bg-rose-50 text-rose-800'
-              : 'border-teal-200 bg-teal-50 text-teal-900'
+              ? 'border-[#E7C6B3] bg-[#FBF2EC] text-[#8F4A2B]'
+              : 'border-[#C4D5BC] bg-[#DCE7D7]/60 text-[#173D36]'
           }`}
           role={actionNotice.tone === 'error' ? 'alert' : 'status'}
         >
@@ -100,7 +99,7 @@ export function DoctorDashboardPage() {
 
       {errorMessage ? (
         <div
-          className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800"
+          className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#E7C6B3] bg-[#FBF2EC] p-4 text-sm text-[#8F4A2B]"
           role="alert"
         >
           <span>{errorMessage}</span>
@@ -140,4 +139,3 @@ export function DoctorDashboardPage() {
     </div>
   );
 }
-
