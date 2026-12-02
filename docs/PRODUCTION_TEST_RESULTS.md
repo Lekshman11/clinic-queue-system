@@ -64,3 +64,21 @@
 - **Responsive layout:** Zero horizontal page overflow at desktop (`1440x900`), laptop (`1280x800`), TV (`1920x1080`), and mobile (`390x844`).
 - **Synthetic records created on 02 Dec 2026:** Synthetic demo visits (`Synthetic MuraiCare ...` / `Synthetic Final Demo ...`, age `32`/`36`, mobile `9876543111`/`9876543222`) created during local and production E2E runs; the production E2E run registered 1 synthetic visit and called + completed the active waiting visit cleanly.
 - **Known limitation:** Actual OS speaker playback of `window.speechSynthesis` is **NOT TESTED** in headless Chromium; voice formatting, selection, deduplication, mute cancellation, and missing Tamil voice fallback were verified via mocked Vitest unit tests (`speechAnnouncements.test.ts`, `DisplayPage.test.tsx`) and Playwright state assertions.
+
+---
+
+## Production Experience Cleanup Verification (`b52dac00e3fea508194502822d359590e3f1c4c0`)
+
+**Production URL:** `https://clinicflow-lejju.vercel.app/`  
+**Verified Commit:** `b52dac00e3fea508194502822d359590e3f1c4c0` (`fix(ui): polish production copy and refine bilingual announcement experience`)  
+**Pre-Cleanup Tag:** `v1.1-pre-cleanup` (`ac11c5e92fba068f990d8e9d08115657f78bc417`)  
+**Execution Date:** 02 December 2026, ~12:04 IST  
+**Command:** `PLAYWRIGHT_BASE_URL="https://clinicflow-lejju.vercel.app" npx.cmd playwright test tests/e2e/auth.spec.ts tests/e2e/competitive-final.spec.ts --reporter=list`  
+**Result:** **9/9 PASSED** (`23.9s`, `HTTP 200`, `<title>MuraiCare — Every turn matters.</title>`, zero `pageerror` exceptions)
+
+### Additional Cleanup Checks Confirmed on Production
+- **Zero competition/engineering jargon:** Verified `/` and `/login` render no `JJCET`, `48-Hour`, `Option A`, or `Synthetic` wording, while preserving discreet `"Demo mode"` privacy notices.
+- **Test Sound removed:** Verified `Test Sound` / `ஒலி சோதனை` is absent on `/display` even after enabling sound.
+- **Speech playback status:**
+  - **English audible playback:** Confirmed working on the owner's laptop.
+  - **Tamil audible playback:** Depends on an installed browser/OS Tamil voice (`ta-IN`/`ta-*`). Displays `tamilVoiceUnavailable` notice when absent or when `SpeechSynthesis` errors, and **NOT TESTED** as audible speaker output in headless automated tests.

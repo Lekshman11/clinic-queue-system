@@ -14,3 +14,12 @@ The Public Waiting-Room Display (`/display`) is an unauthenticated, high-contras
 - **`src/features/display/DisplayPage.tsx`**: Deep forest-green TV-ready UI with `clamp()` oversized `#D0E787` lime tokens, independent IST wall-clock & date, subtle token-change highlight (`prefers-reduced-motion` respected), waiting-room instruction, Fullscreen API toggle with safe fallback, `English | தமிழ்` language switch, and optional `SpeechSynthesis` voice announcements (`speechAnnouncements.ts`).
 - **`src/features/display/displayTranslations.ts`**: Lightweight typed English/Tamil translation dictionary (`en` | `ta`), doctor label localization (`Doctor 1` → `மருத்துவர் 1`) without altering database values, `lang` attribute updates, and `localStorage` language persistence (`clinicflow_display_lang` — contains no private data). Switching language does not interrupt 2-second polling or reset queue state.
 
+---
+
+## 3. Bilingual Voice Announcements & Known Device Behavior
+
+- **Muted by default:** Sound requires explicit staff/user activation via the `Sound: On / Muted` toggle (`sound-toggle-btn`). The `Test Sound` button was removed in the production cleanup (`b52dac0`) to keep TV controls minimal and focused.
+- **Voice discovery & normalization (`speechAnnouncements.ts`):** Normalizes locale tags (`ta_IN`, `ta-IN`, `ta-LK`, `ta-*`, or Tamil voice name match) via `voiceschanged`, `onvoiceschanged`, and user-gesture `getVoices()` refresh. Uses Tamil digit words (`பூஜ்ஜியம்`–`ஒன்பது`) for clear pronunciation (`"வரிசை எண் பூஜ்ஜியம் பூஜ்ஜியம் ஏழு. மருத்துவர் ஒன்று அறைக்குச் செல்லவும்."`).
+- **Honest fallback:** If no Tamil voice is installed on the browser/OS (common on default Windows installations without the Tamil Speech Pack) or `utterance.onerror` fires in Tamil mode, the display shows `tamilVoiceUnavailable` and never silently reads Tamil script with an English voice.
+- **Verified playback status:** English audible playback was confirmed live on the owner's laptop; Tamil audible playback remains dependent on an OS/browser Tamil voice and is **NOT TESTED** as audible speaker output in headless CI.
+
