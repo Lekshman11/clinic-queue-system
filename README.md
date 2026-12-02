@@ -99,5 +99,7 @@ clinic-queue-system/
 ## Known Limitations (Current)
 
 - Overnight `waiting`/`serving` visits from prior `Asia/Kolkata` days remain in historical storage untouched and are excluded from today's active queue (MVP limitation).
-- Optional P2 stretch items (voice announcements, hourly analytics) and QR self-check-in are intentionally not implemented.
+-  QR self-check-in is outside the current scope.
+- Tamil voice announcements depend on compatible browser or operating-system voices. English audible playback has been manually verified.
+- Clinic Pulse provides hourly clinic-wide arrivals and per-doctor daily workload; a per-doctor hourly breakdown is not implemented.
 - Synthetic test data only; not intended for clinical production use.
