@@ -48,5 +48,5 @@
 
 - **Synthetic records created in this run:** **22** rows in `public.visits` (12 assigned to `Doctor 1`, 10 assigned to `Doctor 2`; tokens `1..22` for today's IST `service_date`) and **1** row in `private.daily_counters` (`last_no = 22`).
 - **End-of-run queue state:** Doctor 1 has 1 `completed`, 1 `serving`, and 10 `waiting` visits; Doctor 2 has 10 `waiting` visits.
-- **Cleanup required before re-running:** **Yes.** `tests/db-api-integration.mjs` enforces a clean-queue precondition (`0` active `waiting`/`serving` visits today). Run the safe administrator-only synthetic cleanup script in [DATABASE.md](file:///c:/Users/senth/OneDrive/Desktop/projects/vortexsolutions/clinic-queue-system/docs/DATABASE.md#L218-L231) in Supabase SQL Editor before re-running the suite.
+- **Cleanup required before re-running:** **Yes.** `tests/db-api-integration.mjs` enforces a clean-queue precondition (`0` active `waiting`/`serving` visits today). Run the safe administrator-only synthetic cleanup script in [DATABASE.md](./DATABASE.md#8-database--api-testing) in Supabase SQL Editor before re-running the suite.
 

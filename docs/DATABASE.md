@@ -1,6 +1,6 @@
 # ClinicFlow (Option A) — Database Architecture & Security
 
-> **Status:** Migrations `0001`–`0003`, doctor seeding, postflight verification, and live API/RLS/concurrency integration tests (`tests/db-api-integration.mjs`) have been **executed and passed** on 01 December 2026. See [DB_TEST_RESULTS.md](file:///c:/Users/senth/OneDrive/Desktop/projects/vortexsolutions/clinic-queue-system/docs/DB_TEST_RESULTS.md) for full results.
+> **Status:** Migrations `0001`–`0003`, doctor seeding, postflight verification, and live API/RLS/concurrency integration tests (`tests/db-api-integration.mjs`) have been **executed and passed** on 01 December 2026. See [DB_TEST_RESULTS.md](./DB_TEST_RESULTS.md) for full results.
 
 ---
 
@@ -157,12 +157,12 @@ Public RPCs are thin `SECURITY INVOKER` wrappers in `public` that delegate to ha
 
 Because `supabase` CLI is not installed locally, apply SQL scripts in **exact order** using the Supabase Dashboard → **SQL Editor**:
 
-1. **Preflight (read-only):** Run [01_inspect_existing_db.sql](file:///c:/Users/senth/OneDrive/Desktop/projects/vortexsolutions/clinic-queue-system/supabase/preflight/01_inspect_existing_db.sql) and verify no conflicting tables/functions exist and `visits` is not in `supabase_realtime`.
-2. **Migration 0001:** Run [202612010001_initial_schema.sql](file:///c:/Users/senth/OneDrive/Desktop/projects/vortexsolutions/clinic-queue-system/supabase/migrations/202612010001_initial_schema.sql).
-3. **Migration 0002:** Run [202612010002_rls_and_privileges.sql](file:///c:/Users/senth/OneDrive/Desktop/projects/vortexsolutions/clinic-queue-system/supabase/migrations/202612010002_rls_and_privileges.sql).
-4. **Migration 0003:** Run [202612010003_queue_functions_and_public_snapshot.sql](file:///c:/Users/senth/OneDrive/Desktop/projects/vortexsolutions/clinic-queue-system/supabase/migrations/202612010003_queue_functions_and_public_snapshot.sql).
-5. **Doctor Seed:** Run [01_doctors.sql](file:///c:/Users/senth/OneDrive/Desktop/projects/vortexsolutions/clinic-queue-system/supabase/seed/01_doctors.sql) (idempotent).
-6. **Postflight Verification (read-only):** Run [01_verify_database.sql](file:///c:/Users/senth/OneDrive/Desktop/projects/vortexsolutions/clinic-queue-system/supabase/verification/01_verify_database.sql) and manually confirm in **Supabase Dashboard → Project Settings → Data API** that `private` is **not** in **Exposed schemas**.
+1. **Preflight (read-only):** Run [01_inspect_existing_db.sql](../supabase/preflight/01_inspect_existing_db.sql) and verify no conflicting tables/functions exist and `visits` is not in `supabase_realtime`.
+2. **Migration 0001:** Run [202612010001_initial_schema.sql](../supabase/migrations/202612010001_initial_schema.sql).
+3. **Migration 0002:** Run [202612010002_rls_and_privileges.sql](../supabase/migrations/202612010002_rls_and_privileges.sql).
+4. **Migration 0003:** Run [202612010003_queue_functions_and_public_snapshot.sql](../supabase/migrations/202612010003_queue_functions_and_public_snapshot.sql).
+5. **Doctor Seed:** Run [01_doctors.sql](../supabase/seed/01_doctors.sql) (idempotent).
+6. **Postflight Verification (read-only):** Run [01_verify_database.sql](../supabase/verification/01_verify_database.sql) and manually confirm in **Supabase Dashboard → Project Settings → Data API** that `private` is **not** in **Exposed schemas**.
 
 ---
 
@@ -189,7 +189,7 @@ Because `supabase` CLI is not installed locally, apply SQL scripts in **exact or
 
 ## 8. Database & API Testing
 
-Prepared executable integration test: [db-api-integration.mjs](file:///c:/Users/senth/OneDrive/Desktop/projects/vortexsolutions/clinic-queue-system/tests/db-api-integration.mjs) (uses the publishable key and real synthetic user JWTs, never `service_role`).
+Prepared executable integration test: [db-api-integration.mjs](../tests/db-api-integration.mjs) (uses the publishable key and real synthetic user JWTs, never `service_role`).
 
 After applying migrations and provisioning the four synthetic accounts, set `TEST_DESK1_EMAIL`, `TEST_DESK1_PASSWORD`, `TEST_DESK2_EMAIL`, `TEST_DESK2_PASSWORD`, `TEST_DOC1_EMAIL`, `TEST_DOC1_PASSWORD`, `TEST_DOC2_EMAIL`, `TEST_DOC2_PASSWORD` in your local shell (or ignored `.env.local`) and run:
 
