@@ -49,19 +49,32 @@ export function LoginPage() {
           </div>
         </div>
 
-        {/* Subtle geometric queue motif */}
+        {/* Restrained original queue-progression illustration */}
         <div className="space-y-4">
-          <div className="space-y-2.5 rounded-xl border border-white/10 bg-white/5 p-5">
-            <div className="flex items-center gap-2">
-              <span className="h-2.5 w-16 rounded-full bg-[#D0E787]" />
-              <span className="h-2.5 w-8 rounded-full bg-[#DCE7D7]/40" />
+          <div className="space-y-4 rounded-2xl border border-white/15 bg-white/5 p-6">
+            <p className="text-[11px] font-semibold tracking-widest text-[#DCE7D7]/70 uppercase">
+              Queue Flow
+            </p>
+            <div className="space-y-3">
+              <div className="flex items-center justify-between rounded-lg border border-white/10 bg-white/5 px-3.5 py-2.5 text-xs">
+                <span className="font-medium text-[#DCE7D7]">01 · Desk Check-in</span>
+                <span className="font-token rounded bg-white/10 px-2 py-0.5 text-[#F5F2EB]">
+                  Token Issued
+                </span>
+              </div>
+              <div className="flex items-center justify-between rounded-lg border border-[#D0E787]/40 bg-[#0F2A25] px-3.5 py-2.5 text-xs">
+                <span className="font-medium text-[#F5F2EB]">02 · Waiting Room</span>
+                <span className="font-token font-bold text-[#D0E787]">
+                  014 · Next
+                </span>
+              </div>
+              <div className="flex items-center justify-between rounded-lg border border-white/10 bg-white/5 px-3.5 py-2.5 text-xs">
+                <span className="font-medium text-[#DCE7D7]">03 · Consultation</span>
+                <span className="font-semibold text-[#D0E787]">Verified</span>
+              </div>
             </div>
-            <div className="flex items-center gap-2">
-              <span className="h-2.5 w-12 rounded-full bg-[#DCE7D7]/60" />
-              <span className="h-2.5 w-14 rounded-full bg-[#DCE7D7]/25" />
-            </div>
-            <p className="pt-2 text-xs text-[#DCE7D7]/80">
-              Every turn matters · Option A Queue System
+            <p className="border-t border-white/10 pt-3 text-xs text-[#DCE7D7]/75">
+              Every turn matters · Role-verified clinic access
             </p>
           </div>
         </div>

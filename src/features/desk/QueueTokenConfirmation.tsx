@@ -63,21 +63,21 @@ export function QueueTokenConfirmation({
           </div>
         </dl>
 
-        <div className="no-print flex flex-col gap-2.5 border-t border-[#ECE9E1] bg-[#FAF8F4] px-5 py-4 sm:flex-row">
+        <div className="no-print flex flex-col gap-2.5 border-t border-[#ECE9E1] bg-[#FAF8F4] px-5 py-4">
           <Button
             variant="primary"
             onClick={onRegisterNext}
-            className="flex-1"
+            className="w-full whitespace-nowrap"
           >
-            <RotateCcw className="h-4 w-4" aria-hidden="true" />
+            <RotateCcw className="h-4 w-4 shrink-0" aria-hidden="true" />
             Register Next Patient
           </Button>
           <Button
             variant="secondary"
             onClick={() => window.print()}
-            className="flex-1"
+            className="w-full whitespace-nowrap"
           >
-            <Printer className="h-4 w-4" aria-hidden="true" />
+            <Printer className="h-4 w-4 shrink-0" aria-hidden="true" />
             Print Ticket
           </Button>
         </div>

@@ -23,6 +23,14 @@ export interface DisplayCopy {
   serviceUnavailable: string;
   serviceUnavailableHint: string;
   retryNow: string;
+  enableSound: string;
+  muteSound: string;
+  soundOn: string;
+  soundOff: string;
+  testSound: string;
+  tamilVoiceUnavailable: string;
+  speechUnsupported: string;
+  currentTimeLabel: string;
 }
 
 export const DISPLAY_TRANSLATIONS: Record<DisplayLanguage, DisplayCopy> = {
@@ -39,7 +47,7 @@ export const DISPLAY_TRANSLATIONS: Record<DisplayLanguage, DisplayCopy> = {
     reconnecting: 'Reconnecting',
     offline: 'Offline',
     connecting: 'Connecting',
-    lastUpdated: 'Last updated',
+    lastUpdated: 'Synced',
     waitingForSnapshot: 'Waiting for snapshot',
     fullscreen: 'Fullscreen',
     exitFullscreen: 'Exit Fullscreen',
@@ -48,6 +56,16 @@ export const DISPLAY_TRANSLATIONS: Record<DisplayLanguage, DisplayCopy> = {
     serviceUnavailable: 'Unable to reach queue display service',
     serviceUnavailableHint: 'Please check network connectivity or retry.',
     retryNow: 'Retry Now',
+    enableSound: 'Enable Sound',
+    muteSound: 'Mute Sound',
+    soundOn: 'Sound: On',
+    soundOff: 'Sound: Muted',
+    testSound: 'Test Sound',
+    tamilVoiceUnavailable:
+      'Tamil voice is unavailable on this browser/device. Visual updates continue normally.',
+    speechUnsupported:
+      'Voice announcements are not supported in this browser.',
+    currentTimeLabel: 'Clinic Time (IST)',
   },
   ta: {
     waitingRoom: 'காத்திருப்பு அறை',
@@ -62,7 +80,7 @@ export const DISPLAY_TRANSLATIONS: Record<DisplayLanguage, DisplayCopy> = {
     reconnecting: 'மீண்டும் இணைக்கப்படுகிறது',
     offline: 'இணைப்பு இல்லை',
     connecting: 'இணைக்கப்படுகிறது',
-    lastUpdated: 'கடைசியாக புதுப்பிக்கப்பட்டது',
+    lastUpdated: 'புதுப்பிப்பு',
     waitingForSnapshot: 'தகவலுக்காக காத்திருக்கிறது',
     fullscreen: 'முழுத்திரை',
     exitFullscreen: 'முழுத்திரையை வெளியேறு',
@@ -71,6 +89,16 @@ export const DISPLAY_TRANSLATIONS: Record<DisplayLanguage, DisplayCopy> = {
     serviceUnavailable: 'காட்சித் திரை சேவையை அணுக முடியவில்லை',
     serviceUnavailableHint: 'இணைய இணைப்பை சரிபார்த்து மீண்டும் முயற்சிக்கவும்.',
     retryNow: 'மீண்டும் முயற்சிக்கவும்',
+    enableSound: 'ஒலி இயக்கு',
+    muteSound: 'ஒலி நிறுத்து',
+    soundOn: 'ஒலி இயக்கத்தில்',
+    soundOff: 'ஒலி நிறுத்தம்',
+    testSound: 'ஒலி சோதனை',
+    tamilVoiceUnavailable:
+      'இந்த உலாவியில் தமிழ் குரல் வசதி இல்லை. திரை எண்கள் தொடர்ந்து புதுப்பிக்கப்படும்.',
+    speechUnsupported:
+      'இந்த உலாவியில் குரல் அறிவிப்பு வசதி இல்லை.',
+    currentTimeLabel: 'நேரம் (IST)',
   },
 };
 
@@ -103,4 +131,3 @@ export function saveDisplayLanguage(language: DisplayLanguage): void {
     // Ignore storage errors in restricted environments
   }
 }
-

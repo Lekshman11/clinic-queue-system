@@ -191,8 +191,18 @@ export function TodayPatientsTable({
         </div>
       ) : (
         <>
-          {/* Desktop Table with explicit horizontal scroll container */}
-          <div className="hidden overflow-x-auto rounded-lg border border-[#ECE9E1] md:block">
+          {/* Desktop Table with keyboard-focusable horizontal scroll container */}
+          <div className="hidden space-y-1.5 md:block">
+            <p className="text-[11px] text-[#4F5D57]">
+              Scroll horizontally inside the table (or use arrow keys) to view
+              all lifecycle timestamps.
+            </p>
+            <div
+              className="overflow-x-auto rounded-lg border border-[#ECE9E1] focus:outline-2 focus:outline-[#173D36]"
+              tabIndex={0}
+              role="region"
+              aria-label="Today's patient history table"
+            >
             <table className="w-full min-w-[760px] border-collapse text-left text-sm">
               <thead className="bg-[#FAF8F4]">
                 <tr className="border-b border-[#DCD8CE] text-[11px] font-semibold tracking-wider text-[#4F5D57] uppercase">
@@ -274,6 +284,7 @@ export function TodayPatientsTable({
                 })}
               </tbody>
             </table>
+            </div>
           </div>
 
           {/* Mobile Card List */}

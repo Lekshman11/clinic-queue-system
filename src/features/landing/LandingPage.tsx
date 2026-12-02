@@ -1,11 +1,14 @@
 import {
+  Activity,
   ArrowRight,
   CheckCircle2,
   ClipboardCheck,
+  Clock,
   Languages,
   Monitor,
   ShieldCheck,
   Stethoscope,
+  Volume2,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
@@ -59,10 +62,28 @@ const capabilities = [
       'Patients can switch the waiting-room display between English and தமிழ் without interrupting live updates.',
   },
   {
+    icon: Volume2,
+    title: 'Optional voice announcements',
+    detail:
+      'Waiting-room screens can announce newly called tokens in English or Tamil using browser speech synthesis when enabled.',
+  },
+  {
+    icon: Activity,
+    title: 'Clinic Pulse operations view',
+    detail:
+      'Front-desk staff see live average wait times, completion rate, hourly IST arrivals, and doctor workload.',
+  },
+  {
+    icon: Clock,
+    title: 'Live consultation timer',
+    detail:
+      'Doctors see elapsed consultation time derived from the authoritative database call timestamp.',
+  },
+  {
     icon: ShieldCheck,
     title: 'Database-enforced privacy',
     detail:
-      'Row Level Security and constrained RPCs prevent public exposure of patient names, ages, or mobile numbers.',
+      'Row Level Security and constrained functions prevent public exposure of patient names, ages, or mobile numbers.',
   },
 ];
 

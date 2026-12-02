@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Button } from '../../components/ui/Button';
 import { formatIstDate, formatIstTime } from '../../lib/time';
+import { ClinicPulseSection } from './ClinicPulseSection';
 import { DashboardStats } from './DashboardStats';
 import type { RegisterVisitResult } from './deskTypes';
 import { computeDeskStats } from './deskValidation';
@@ -121,6 +122,12 @@ export function DeskDashboardPage() {
           />
         </div>
       </div>
+
+      <ClinicPulseSection
+        visits={visits}
+        doctors={doctors}
+        loading={loading}
+      />
     </div>
   );
 }
