@@ -16,10 +16,10 @@ export function DoctorPatientHistory({
     <Card className="space-y-4">
       <div className="flex items-center justify-between gap-2">
         <div>
-          <h2 className="text-lg font-semibold text-slate-900">
+          <h2 className="font-heading text-lg font-semibold text-[#182320]">
             Completed Today
           </h2>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-[#4F5D57]">
             Completed consultations for your queue today (IST).
           </p>
         </div>
@@ -27,17 +27,21 @@ export function DoctorPatientHistory({
       </div>
 
       {loading ? (
-        <div className="space-y-2.5" role="status" aria-label="Loading completed visits">
+        <div
+          className="space-y-2.5"
+          role="status"
+          aria-label="Loading completed visits"
+        >
           {[1, 2].map((n) => (
             <div
               key={n}
-              className="h-12 w-full animate-pulse rounded-lg bg-slate-100"
+              className="h-12 w-full animate-pulse rounded-lg bg-[#F5F2EB]"
             />
           ))}
         </div>
       ) : completedHistory.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-6 text-center">
-          <p className="text-sm font-medium text-slate-800">
+        <div className="rounded-xl border border-dashed border-[#DCD8CE] bg-[#FAF8F4] p-6 text-center">
+          <p className="text-sm font-medium text-[#182320]">
             No completed consultations today yet.
           </p>
         </div>
@@ -46,7 +50,7 @@ export function DoctorPatientHistory({
           <div className="hidden overflow-x-auto sm:block">
             <table className="w-full border-collapse text-left text-sm">
               <thead>
-                <tr className="border-b border-slate-200 text-xs font-semibold text-slate-500 uppercase">
+                <tr className="border-b border-[#DCD8CE] text-[11px] font-semibold tracking-wider text-[#4F5D57] uppercase">
                   <th className="py-2.5 pr-3">Token</th>
                   <th className="py-2.5 pr-3">Patient</th>
                   <th className="py-2.5 pr-3">Registered</th>
@@ -54,22 +58,22 @@ export function DoctorPatientHistory({
                   <th className="py-2.5">Completed</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-[#ECE9E1]">
                 {completedHistory.map((visit) => (
                   <tr key={visit.id}>
-                    <td className="py-2.5 pr-3 font-semibold text-emerald-800 tabular-nums">
+                    <td className="font-token py-2.5 pr-3 font-bold text-[#173D36]">
                       {formatTokenNumber(visit.token_no)}
                     </td>
-                    <td className="py-2.5 pr-3 font-medium text-slate-900">
+                    <td className="py-2.5 pr-3 font-medium text-[#182320]">
                       {visit.patient_name}
                     </td>
-                    <td className="py-2.5 pr-3 text-xs text-slate-600 tabular-nums">
+                    <td className="py-2.5 pr-3 text-xs text-[#4F5D57] tabular-nums">
                       {formatIstTime(visit.registered_at)}
                     </td>
-                    <td className="py-2.5 pr-3 text-xs text-slate-600 tabular-nums">
+                    <td className="py-2.5 pr-3 text-xs text-[#4F5D57] tabular-nums">
                       {formatIstTime(visit.called_at)}
                     </td>
-                    <td className="py-2.5 text-xs text-slate-600 tabular-nums">
+                    <td className="py-2.5 text-xs text-[#4F5D57] tabular-nums">
                       {formatIstTime(visit.completed_at)}
                     </td>
                   </tr>
@@ -82,17 +86,17 @@ export function DoctorPatientHistory({
             {completedHistory.map((visit) => (
               <li
                 key={visit.id}
-                className="rounded-lg border border-slate-200 p-3 text-xs space-y-1.5"
+                className="space-y-1.5 rounded-lg border border-[#DCD8CE] p-3 text-xs"
               >
                 <div className="flex items-center justify-between">
-                  <span className="font-semibold text-emerald-800 tabular-nums">
+                  <span className="font-token font-bold text-[#173D36]">
                     Token {formatTokenNumber(visit.token_no)}
                   </span>
-                  <span className="font-medium text-slate-900">
+                  <span className="font-medium text-[#182320]">
                     {visit.patient_name}
                   </span>
                 </div>
-                <p className="text-slate-600 tabular-nums">
+                <p className="text-[#4F5D57] tabular-nums">
                   Reg {formatIstTime(visit.registered_at)} · Called{' '}
                   {formatIstTime(visit.called_at)} · Done{' '}
                   {formatIstTime(visit.completed_at)}
@@ -105,4 +109,3 @@ export function DoctorPatientHistory({
     </Card>
   );
 }
-

@@ -9,19 +9,18 @@ interface BadgeProps {
 }
 
 const toneClasses: Record<BadgeTone, string> = {
-  teal: 'bg-teal-50 text-teal-800 border-teal-200',
-  slate: 'bg-slate-100 text-slate-700 border-slate-200',
-  amber: 'bg-amber-50 text-amber-800 border-amber-200',
-  emerald: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+  teal: 'bg-[#DCE7D7] text-[#173D36] border-[#C4D5BC]',
+  slate: 'bg-[#F5F2EB] text-[#4F5D57] border-[#DCD8CE]',
+  amber: 'bg-[#FBF2EC] text-[#8F4A2B] border-[#E7C6B3]',
+  emerald: 'bg-[#173D36] text-[#F5F2EB] border-[#173D36]',
 };
 
 export function Badge({ tone = 'slate', children, className = '' }: BadgeProps) {
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-medium ${toneClasses[tone]} ${className}`}
+      className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-0.5 text-xs font-medium ${toneClasses[tone]} ${className}`}
     >
       {children}
     </span>
   );
 }
-
