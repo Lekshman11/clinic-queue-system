@@ -46,3 +46,21 @@
 - Landing page (`/`), `/login`, and `/display` opened publicly without Vercel auth and had zero console/page errors.
 - All 5 synthetic accounts (`desk1`, `desk2`, `doctor1`, `doctor2`, `unprofiled`) verified on production (`/desk`, `/doctor`, Access Denied, refresh persistence, cross-role redirect, sign-out).
 - Bilingual `English | தமிழ்` toggle, Tamil rendering (`காத்திருப்பு அறை`, `மருத்துவர் 1`, `நேரலை`), `<html lang="ta">`, `localStorage` persistence across reload, public queue polling, and mobile layout (`390x844`) all passed on production.
+
+---
+
+## Final MuraiCare Production Verification (`01f4fd2547cf0f25d0d673621273ed562ec1a5fa`)
+
+**Production URL:** `https://clinicflow-lejju.vercel.app/`  
+**Verified Commit:** `01f4fd2547cf0f25d0d673621273ed562ec1a5fa` (merge of `redesign/muraicare` into `main`; `v1.0-stable` preserved at `1068f27c36dd6678ff4be915633f2d881d8373c9`)  
+**Execution Date:** 02 December 2026, ~10:34 IST  
+**Command:** `PLAYWRIGHT_BASE_URL="https://clinicflow-lejju.vercel.app" npx.cmd playwright test tests/e2e/auth.spec.ts tests/e2e/competitive-final.spec.ts --reporter=list`  
+**Result:** **9/9 PASSED** (`26.7s`, zero `pageerror` exceptions, HTTP `200`, `<title>MuraiCare — Every turn matters.</title>`)
+
+### Summary of Checks Verified Live on Production
+- **Public access & brand:** `/` and `/display` opened without Vercel authentication gates and displayed **MuraiCare** (*Every turn matters.*).
+- **All 5 synthetic accounts:** `desk1`, `desk2`, `doctor1`, `doctor2`, and `unprofiled` (`Access Denied`) verified on production, including refresh persistence, cross-role redirect blocking, and sign-out.
+- **Competitive enhancements:** Clinic Pulse (`Average Wait Time`, `Completion Rate`, `Longest Current Elapsed Wait`, `Hourly Patient Arrivals (IST)`, `Doctor Workload`), expanded 3-step `PatientTimeline`, live ticking `/doctor` consultation timer with `Done` above the fold at `1280x800`, and `/display` `English | தமிழ்` switch + `Sound: On/Muted` toggle verified on production.
+- **Responsive layout:** Zero horizontal page overflow at desktop (`1440x900`), laptop (`1280x800`), TV (`1920x1080`), and mobile (`390x844`).
+- **Synthetic records created on 02 Dec 2026:** Synthetic demo visits (`Synthetic MuraiCare ...` / `Synthetic Final Demo ...`, age `32`/`36`, mobile `9876543111`/`9876543222`) created during local and production E2E runs; the production E2E run registered 1 synthetic visit and called + completed the active waiting visit cleanly.
+- **Known limitation:** Actual OS speaker playback of `window.speechSynthesis` is **NOT TESTED** in headless Chromium; voice formatting, selection, deduplication, mute cancellation, and missing Tamil voice fallback were verified via mocked Vitest unit tests (`speechAnnouncements.test.ts`, `DisplayPage.test.tsx`) and Playwright state assertions.

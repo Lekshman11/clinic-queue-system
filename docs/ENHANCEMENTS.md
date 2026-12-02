@@ -49,6 +49,6 @@
 - `npm.cmd run typecheck`: **PASS**
 - `npm.cmd test` (Vitest): **34/34 PASS** across 8 test files
 - `npm.cmd run build`: **PASS**
-- `tests/e2e/auth.spec.ts`: **8/8 PASS**
-- `tests/e2e/competitive-final.spec.ts`: **1/1 PASS** (verified Clinic Pulse, ticking consultation timer, `Done` button visibility above the fold at `1280x800`, TV `1920x1080` English/Tamil active button states & IST clock, mobile `390x844` zero overflow, and captured 10 screenshots in `docs/evidence/final/`).
+- `tests/e2e/auth.spec.ts`: **8/8 PASS** (verified locally and against live production `https://clinicflow-lejju.vercel.app`)
+- `tests/e2e/competitive-final.spec.ts`: **1/1 PASS** (verified locally and against live production `https://clinicflow-lejju.vercel.app` on commit `01f4fd2547cf0f25d0d673621273ed562ec1a5fa`: Clinic Pulse, ticking consultation timer, `Done` button visibility above the fold at `1280x800`, TV `1920x1080` English/Tamil active button states & IST clock, mobile `390x844` zero overflow, and 10 screenshots in `docs/evidence/final/`).
 

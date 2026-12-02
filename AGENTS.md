@@ -1,6 +1,6 @@
-# AGENTS.md — ClinicFlow (Option A)
+# AGENTS.md — MuraiCare (formerly ClinicFlow, Option A)
 
-Standing implementation contract for AI coding agents and developers working on **ClinicFlow** (JJCET 48-Hour Build Challenge, Option A).
+Standing implementation contract for AI coding agents and developers working on **MuraiCare** (*Every turn matters.*, formerly ClinicFlow — JJCET 48-Hour Build Challenge, Option A).
 
 Read `docs/ClinicFlow_Option_A_Master_Project_Plan.pdf` and inspect the repository before making changes.
 

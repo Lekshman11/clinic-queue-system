@@ -4,9 +4,9 @@
 
 *(Historical note: Initially built and deployed at `v1.0-stable` as **ClinicFlow**, then rebranded to **MuraiCare** on branch `redesign/muraicare` while preserving all database contracts, RLS policies, RPCs, and test history.)*
 
-> **Current Status: MuraiCare Competitive Enhancements Complete on `redesign/muraicare` (Awaiting Review)**
+> **Current Status: MuraiCare Released to Production & Feature-Frozen (`01f4fd2`)**
 >
-> All six mandatory Option A features, the MuraiCare rebrand/design system, and competitive enhancements (**Clinic Pulse** operational analytics, **Live Consultation Timer**, **English/Tamil Voice Announcements**, and **TV Display Polish**) are implemented and locally validated (`34/34` Vitest, Playwright E2E, `lint`, `typecheck`, `build`). Production (`https://clinicflow-lejju.vercel.app/`) currently serves `v1.0-stable` (`1068f27`) until `redesign/muraicare` is reviewed and merged.
+> All six mandatory Option A features, the MuraiCare rebrand/design system, and competitive enhancements (**Clinic Pulse** operational analytics, **Live Consultation Timer**, **English/Tamil Voice Announcements**, and **TV Display Polish**) are merged to `main` (`01f4fd2547cf0f25d0d673621273ed562ec1a5fa`) and deployed to `https://clinicflow-lejju.vercel.app/`. Stable fallback tag `v1.0-stable` (`1068f27`) is preserved. Verified with `34/34` Vitest unit tests and `9/9` Playwright E2E tests against live production (`lint`, `typecheck`, `build` clean).
 
 ---
 

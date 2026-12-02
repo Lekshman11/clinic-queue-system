@@ -44,4 +44,5 @@
 - **Front Desk & Doctor Workspaces:** Clinic-slip printable ticket (`QueueTokenConfirmation`), 3-step `PatientTimeline`, horizontal-scroll desktop history table + mobile cards, and consultation-focused `CurrentPatientCard` (`Call Next` primary when idle; `Done` primary when serving).
 - **Public Display (`DisplayPage.tsx`):** Deep forest (`#0F2A25` / `#173D36`) signage with `#D0E787` lime tokens, `English | தமிழ்` switch, `prefers-reduced-motion` support, and zero patient PII.
 - **Accessibility:** Minimum `44px` touch targets, `2px` `#173D36` focus-visible rings, semantic landmarks, and zero horizontal overflow verified across `1440x900`, `1280x800`, `768x1024`, `390x844`, `360x800`, and `1920x1080`.
+- **Production Release:** Merged to `main` at `01f4fd2547cf0f25d0d673621273ed562ec1a5fa` and verified live on `https://clinicflow-lejju.vercel.app/`.
 
